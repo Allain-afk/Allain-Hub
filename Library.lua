@@ -29,7 +29,7 @@ local Toggles = {}
 local Options = {}
 local Tooltips = {}
 
-local BaseURL = "https://raw.githubusercontent.com/Allain-afk/Allain-Hub/refs/heads/main/"
+local BaseURL = "https://raw.githubusercontent.com/Allain-afk/allain-automation/refs/heads/main/"
 local CustomImageManager = {}
 local CustomImageManagerAssets = {
     TransparencyTexture = {
@@ -318,7 +318,7 @@ local Library = {
 if RunService:IsStudio() then
     if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
         Library.IsMobile = true
-        Library.OriginalMinSize = Vector2.new(480, 240)
+        Library.OriginalMinSize = Vector2.new(340, 220)
     else
         Library.IsMobile = false
         Library.OriginalMinSize = Vector2.new(480, 360)
@@ -328,8 +328,18 @@ else
         Library.DevicePlatform = UserInputService:GetPlatform()
     end)
 
-    Library.IsMobile = (Library.DevicePlatform == Enum.Platform.Android or Library.DevicePlatform == Enum.Platform.IOS)
-    Library.OriginalMinSize = Library.IsMobile and Vector2.new(480, 240) or Vector2.new(480, 360)
+    local Platform = Library.DevicePlatform
+    local IsPlatformMobile = (Platform == Enum.Platform.Android or Platform == Enum.Platform.IOS)
+    local IsPlatformDesktop = (
+        Platform == Enum.Platform.Windows
+        or Platform == Enum.Platform.OSX
+        or Platform == Enum.Platform.Linux
+        or Platform == Enum.Platform.UWP
+    )
+    local TouchOnly = UserInputService.TouchEnabled
+        and (not UserInputService.MouseEnabled or not UserInputService.KeyboardEnabled)
+    Library.IsMobile = IsPlatformMobile or (not IsPlatformDesktop and TouchOnly)
+    Library.OriginalMinSize = Library.IsMobile and Vector2.new(340, 220) or Vector2.new(480, 360)
 end
 
 local Templates = {
@@ -1529,11 +1539,11 @@ function Library:UpdateColorsUsingRegistry()
 end
 
 function Library:SetDPIScale(DPIScale: number)
-    Library.DPIScale = DPIScale / 100
+    Library.DPIScale = math.clamp(DPIScale / 100, 0.5, 2)
     Library.MinSize = Library.OriginalMinSize * Library.DPIScale
 
     for _, UIScale in Library.Scales do
-        UIScale.Scale = Library.DPIScale - (tonumber(Library.ScalesOffset[UIScale]) or 0)
+        UIScale.Scale = math.max(0.25, Library.DPIScale - (tonumber(Library.ScalesOffset[UIScale]) or 0))
     end
 
     for _, Option in Options do
@@ -2454,11 +2464,13 @@ function Library:MakeDraggable(
     DragFrame: GuiObject,
     IgnoreToggled: boolean?,
     IsMainWindow: boolean?,
-    SnapConfig: { Enabled: boolean, Distance: number?, Margin: number?, AvoidCoreGui: boolean? }?
+    SnapConfig: { Enabled: boolean, Distance: number?, Margin: number?, AvoidCoreGui: boolean? }?,
+    ClampToViewport: boolean?
 )
     local StartPos
     local FramePos
     local Dragging = false
+    local DragInput: InputObject? = nil
     local Changed
     local InputBegan
     local InputChanged
@@ -2511,14 +2523,19 @@ function Library:MakeDraggable(
 
         StartPos = Input.Position
         FramePos = UI.Position
+        DragInput = Input
         Dragging = true
 
+        if Changed and Changed.Connected then
+            Changed:Disconnect()
+        end
         Changed = Input.Changed:Connect(function()
-            if Input.UserInputState ~= Enum.UserInputState.End then
+            if Input.UserInputState ~= Enum.UserInputState.End and Input.UserInputState ~= Enum.UserInputState.Cancel then
                 return
             end
 
             Dragging = false
+            DragInput = nil
             HideSnapGuides()
 
             if Changed and Changed.Connected then
@@ -2535,6 +2552,7 @@ function Library:MakeDraggable(
             or not (ScreenGui and ScreenGui.Parent)
         then
             Dragging = false
+            DragInput = nil
             HideSnapGuides()
 
             if Changed and Changed.Connected then
@@ -2546,12 +2564,15 @@ function Library:MakeDraggable(
         end
 
         if Dragging and IsHoverInput(Input) then
+            if Input.UserInputType == Enum.UserInputType.Touch and DragInput and Input ~= DragInput then
+                return
+            end
             local Delta = Input.Position - StartPos
             local NewX = FramePos.X.Offset + Delta.X
             local NewY = FramePos.Y.Offset + Delta.Y
+            local ViewportSize = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1920, 1080)
 
             if SnapConfig and SnapConfig.Enabled then
-                local ViewportSize = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1920, 1080)
                 local Distance = SnapConfig.Distance or 28
                 local Margin = SnapConfig.Margin or 8
 
@@ -2580,6 +2601,25 @@ function Library:MakeDraggable(
                 if SnappedY then
                     GuideY.Position = UDim2.fromOffset(0, GetSnapGuideOffset(SnappedYName, SnappedY, ElemSize.Y))
                 end
+            end
+
+            if ClampToViewport then
+                local ElemSize = UI.AbsoluteSize
+                local Anchor = UI.AnchorPoint
+                local Left = FramePos.X.Scale * ViewportSize.X + NewX - Anchor.X * ElemSize.X
+                local Top = FramePos.Y.Scale * ViewportSize.Y + NewY - Anchor.Y * ElemSize.Y
+                local ClampedLeft, ClampedTop
+                if IsMainWindow then
+                    local KeepX = math.min(80, ElemSize.X)
+                    ClampedLeft = math.clamp(Left, -(ElemSize.X - KeepX), math.max(0, ViewportSize.X - KeepX))
+                    ClampedTop = math.clamp(Top, 0, math.max(0, ViewportSize.Y - 44))
+                else
+                    local Pad = 6
+                    ClampedLeft = math.clamp(Left, Pad, math.max(Pad, ViewportSize.X - ElemSize.X - Pad))
+                    ClampedTop = math.clamp(Top, Pad, math.max(Pad, ViewportSize.Y - ElemSize.Y - Pad))
+                end
+                NewX = ClampedLeft + Anchor.X * ElemSize.X - FramePos.X.Scale * ViewportSize.X
+                NewY = ClampedTop + Anchor.Y * ElemSize.Y - FramePos.Y.Scale * ViewportSize.Y
             end
 
             UI.Position = UDim2.new(FramePos.X.Scale, NewX, FramePos.Y.Scale, NewY)
@@ -2625,6 +2665,7 @@ function Library:MakeResizable(UI: GuiObject, DragFrame: GuiObject, Callback: ()
     local StartPos
     local FrameSize
     local Dragging = false
+    local DragInput: InputObject? = nil
     local Changed
     local InputBegan
     local InputChanged
@@ -2636,14 +2677,19 @@ function Library:MakeResizable(UI: GuiObject, DragFrame: GuiObject, Callback: ()
 
         StartPos = Input.Position
         FrameSize = UI.Size
+        DragInput = Input
         Dragging = true
 
+        if Changed and Changed.Connected then
+            Changed:Disconnect()
+        end
         Changed = Input.Changed:Connect(function()
-            if Input.UserInputState ~= Enum.UserInputState.End then
+            if Input.UserInputState ~= Enum.UserInputState.End and Input.UserInputState ~= Enum.UserInputState.Cancel then
                 return
             end
 
             Dragging = false
+            DragInput = nil
             if Changed and Changed.Connected then
                 Changed:Disconnect()
                 Changed = nil
@@ -2654,6 +2700,7 @@ function Library:MakeResizable(UI: GuiObject, DragFrame: GuiObject, Callback: ()
     InputChanged = UserInputService.InputChanged:Connect(function(Input: InputObject)
         if not UI.Visible or not (ScreenGui and ScreenGui.Parent) then
             Dragging = false
+            DragInput = nil
             if Changed and Changed.Connected then
                 Changed:Disconnect()
                 Changed = nil
@@ -2663,12 +2710,16 @@ function Library:MakeResizable(UI: GuiObject, DragFrame: GuiObject, Callback: ()
         end
 
         if Dragging and IsHoverInput(Input) then
+            if Input.UserInputType == Enum.UserInputType.Touch and DragInput and Input ~= DragInput then
+                return
+            end
             local Delta = Input.Position - StartPos
+            local Scale = math.max(0.25, Library.DPIScale)
             UI.Size = UDim2.new(
                 FrameSize.X.Scale,
-                math.clamp(FrameSize.X.Offset + Delta.X, Library.MinSize.X, math.huge),
+                math.clamp(FrameSize.X.Offset + Delta.X / Scale, Library.MinSize.X / Scale, math.huge),
                 FrameSize.Y.Scale,
-                math.clamp(FrameSize.Y.Offset + Delta.Y, Library.MinSize.Y, math.huge)
+                math.clamp(FrameSize.Y.Offset + Delta.Y / Scale, Library.MinSize.Y / Scale, math.huge)
             )
             if Callback then
                 Library:SafeCallback(Callback)
@@ -11485,16 +11536,22 @@ function Library:CreateWindow(WindowInfo)
         until ViewportSize.X > 5 and ViewportSize.Y > 5
     end
 
-    local MaxX = ViewportSize.X - 64
-    local MaxY = ViewportSize.Y - 64
+    if Library.IsMobile and Library.DPIScale == 1 and (ViewportSize.Y <= 440 or ViewportSize.X <= 640) then
+        Library.DPIScale = 0.85
+    end
+
+    local Margin = Library.IsMobile and 20 or 64
+    local Scale = math.max(0.25, Library.DPIScale)
+    local MaxX = math.max(280, (ViewportSize.X - Margin) / Scale)
+    local MaxY = math.max(200, (ViewportSize.Y - Margin) / Scale)
 
     Library.OriginalMinSize =
         Vector2.new(math.min(Library.OriginalMinSize.X, MaxX), math.min(Library.OriginalMinSize.Y, MaxY))
-    Library.MinSize = Vector2.new(math.min(Library.OriginalMinSize.X, MaxX), Library.OriginalMinSize.Y)
+    Library.MinSize = Vector2.new(math.min(Library.OriginalMinSize.X, MaxX), Library.OriginalMinSize.Y) * Scale
 
     WindowInfo.Size = UDim2.fromOffset(
-        math.clamp(WindowInfo.Size.X.Offset, Library.MinSize.X, MaxX),
-        math.clamp(WindowInfo.Size.Y.Offset, Library.MinSize.Y, MaxY)
+        math.clamp(WindowInfo.Size.X.Offset, Library.OriginalMinSize.X, MaxX),
+        math.clamp(WindowInfo.Size.Y.Offset, Library.OriginalMinSize.Y, MaxY)
     )
     if typeof(WindowInfo.Font) == "EnumItem" then
         WindowInfo.Font = Font.fromEnum(WindowInfo.Font :: any)
@@ -11552,6 +11609,7 @@ function Library:CreateWindow(WindowInfo)
     local WindowTitle
     local WindowIcon
     local RightWrapper
+    local HeaderMinimizeButton
     local UsernameLabel
     local BadgeLabel
     local SearchBox
@@ -11844,6 +11902,7 @@ function Library:CreateWindow(WindowInfo)
         table.insert(
             Library.Scales,
             New("UIScale", {
+                Scale = Library.DPIScale,
                 Parent = MainFrame,
             })
         )
@@ -11905,7 +11964,11 @@ function Library:CreateWindow(WindowInfo)
         end))
 
         if WindowInfo.Center then
-            MainFrame.Position = UDim2.new(0.5, -MainFrame.Size.X.Offset / 2, 0.5, -MainFrame.Size.Y.Offset / 2)
+            local ScaleNow = math.max(0.25, Library.DPIScale)
+            MainFrame.Position = UDim2.new(
+                0.5, -math.floor(MainFrame.Size.X.Offset * ScaleNow / 2),
+                0.5, -math.floor(MainFrame.Size.Y.Offset * ScaleNow / 2)
+            )
         end
 
         --// Top Bar \\-
@@ -11914,7 +11977,7 @@ function Library:CreateWindow(WindowInfo)
             Size = UDim2.new(1, 0, 0, HeaderHeight),
             Parent = MainFrame,
         })
-        Library:MakeDraggable(MainFrame, TopBar, false, true, WindowSnapConfig)
+        Library:MakeDraggable(MainFrame, TopBar, false, true, WindowSnapConfig, Library.IsMobile)
 
         --// Title \\--
         TitleHolder = New("Frame", {
@@ -12042,6 +12105,37 @@ function Library:CreateWindow(WindowInfo)
             PaddingRight = UDim.new(0, 13),
             Parent = BadgeLabel,
         })
+
+        --// Compact minimize button in the header for mobile / touch users (synced with ShowToggleButton)
+        HeaderMinimizeButton = New("ImageButton", {
+            BackgroundColor3 = "MainColor",
+            LayoutOrder = 4,
+            Size = UDim2.fromOffset(26, 26),
+            Visible = false,
+            Parent = RightWrapper,
+        })
+        New("UICorner", {
+            CornerRadius = UDim.new(1, 0),
+            Parent = HeaderMinimizeButton,
+        })
+        New("UIStroke", {
+            Color = "OutlineColor",
+            Parent = HeaderMinimizeButton,
+        })
+        local MinIcon = Library:GetCustomIcon("minus")
+        local MinIconImg = New("ImageLabel", {
+            AnchorPoint = Vector2.new(0.5, 0.5),
+            ImageColor3 = "FontColor",
+            Position = UDim2.fromScale(0.5, 0.5),
+            Size = UDim2.fromOffset(14, 14),
+            Parent = HeaderMinimizeButton,
+        })
+        if MinIcon then
+            Library:ApplyLucideIcon(MinIconImg, MinIcon)
+        end
+        HeaderMinimizeButton.Activated:Connect(function()
+            Library:Toggle(false)
+        end)
 
         --// The title row gets whatever the right cluster leaves, so long titles truncate instead of overlapping
         local function FitTitleHolder()
@@ -15244,6 +15338,7 @@ function Library:CreateWindow(WindowInfo)
         table.insert(
             Library.Scales,
             New("UIScale", {
+                Scale = Library.DPIScale,
                 Parent = ToggleButton,
             })
         )
@@ -15260,7 +15355,7 @@ function Library:CreateWindow(WindowInfo)
             Library:ApplyLucideIcon(ToggleIcon, MenuIcon)
         end
 
-        Library:MakeDraggable(ToggleButton, ToggleButton, true)
+        Library:MakeDraggable(ToggleButton, ToggleButton, true, false, nil, true)
         if not table.find(Library.DraggableElements, ToggleButton) then
             table.insert(Library.DraggableElements, ToggleButton)
         end
@@ -15283,7 +15378,8 @@ function Library:CreateWindow(WindowInfo)
             end
         end)
         ToggleButton.Activated:Connect(function()
-            if PressPosition and (ToggleButton.AbsolutePosition - PressPosition).Magnitude > 6 then
+            local DragTol = Library.IsMobile and 10 or 6
+            if PressPosition and (ToggleButton.AbsolutePosition - PressPosition).Magnitude > DragTol then
                 return
             end
 
@@ -15309,11 +15405,55 @@ function Library:CreateWindow(WindowInfo)
 
         Library.ToggleButton = ToggleButton
         WindowInfo.ShowToggleButton = ShowToggleButton == true
+        if HeaderMinimizeButton then
+            HeaderMinimizeButton.Visible = WindowInfo.ShowToggleButton
+        end
+
+        --// Re-fit window and floating button when screen rotates or resizes (portrait <-> landscape on mobile)
+        local Camera = workspace.CurrentCamera
+        if Camera then
+            Library:GiveSignal(Camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+                if Library.Unloaded then
+                    return
+                end
+                local VP = Camera.ViewportSize
+                if VP.X < 100 or VP.Y < 100 then
+                    return
+                end
+                local ScaleNow = math.max(0.25, Library.DPIScale)
+                local Pad = Library.IsMobile and 20 or 64
+                local MaxW = math.max(280, (VP.X - Pad) / ScaleNow)
+                local MaxH = math.max(200, (VP.Y - Pad) / ScaleNow)
+                local CurW = math.clamp(MainFrame.Size.X.Offset, math.min(Library.OriginalMinSize.X, MaxW), MaxW)
+                local CurH = math.clamp(MainFrame.Size.Y.Offset, math.min(Library.OriginalMinSize.Y, MaxH), MaxH)
+                MainFrame.Size = UDim2.fromOffset(CurW, CurH)
+                if Library.IsMobile then
+                    MainFrame.Position = UDim2.new(
+                        0.5, -math.floor(CurW * ScaleNow / 2),
+                        0.5, -math.floor(CurH * ScaleNow / 2)
+                    )
+                end
+                local BtnSize = ToggleButton.AbsoluteSize
+                local BtnAnchor = ToggleButton.AnchorPoint
+                local BtnPos = ToggleButton.Position
+                local Left = BtnPos.X.Scale * VP.X + BtnPos.X.Offset - BtnAnchor.X * BtnSize.X
+                local Top = BtnPos.Y.Scale * VP.Y + BtnPos.Y.Offset - BtnAnchor.Y * BtnSize.Y
+                local CL = math.clamp(Left, 6, math.max(6, VP.X - BtnSize.X - 6))
+                local CT = math.clamp(Top, 6, math.max(6, VP.Y - BtnSize.Y - 6))
+                ToggleButton.Position = UDim2.new(
+                    BtnPos.X.Scale, CL + BtnAnchor.X * BtnSize.X - BtnPos.X.Scale * VP.X,
+                    BtnPos.Y.Scale, CT + BtnAnchor.Y * BtnSize.Y - BtnPos.Y.Scale * VP.Y
+                )
+            end))
+        end
     end
 
     function Window:SetToggleButtonVisible(Visible: boolean)
         WindowInfo.ShowToggleButton = Visible == true
         Library.ToggleButton.Visible = WindowInfo.ShowToggleButton
+        if HeaderMinimizeButton then
+            HeaderMinimizeButton.Visible = WindowInfo.ShowToggleButton
+        end
     end
 
     function Library:SetToggleButtonVisible(Visible: boolean)
