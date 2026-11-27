@@ -94,13 +94,26 @@ end
 
 local entry, placeName = detectGame()
 if not entry then
+	-- No dedicated script for this game: fall back to the game-agnostic hub
+	-- (Player ESP, Anti-AFK, Low Power, FPS unlock, Rejoin/Server Hop, Discord webhook)
+	local okGeneric, genericSource = pcall(function()
+		return game:HttpGet(repo .. "games-obfuscated/universal-hub.obfuscated.lua")
+	end)
+	local genericChunk, genericErr = false, nil
+	if okGeneric and type(genericSource) == "string" then
+		genericChunk, genericErr = loadstring(genericSource)
+	end
+	if genericChunk then
+		return genericChunk()
+	end
+
 	local msg = string.format(
 		"Unsupported game (%s | GameId %d, PlaceId %d).",
 		placeName ~= "" and placeName or "unknown",
 		game.GameId,
 		game.PlaceId
 	)
-	warn("[Allain Loader] " .. msg)
+	warn("[Allain Loader] " .. msg .. " Universal hub failed: " .. tostring(genericErr or genericSource))
 	notify(msg)
 	return
 end
