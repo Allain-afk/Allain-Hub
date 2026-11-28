@@ -422,6 +422,8 @@ local Templates = {
         MobileButtonsSide = "Left",
         ShowToggleButton = nil, --// nil = shown on mobile only
         ToggleButtonIcon = "layout-grid",
+        ShowFloatingBar = true,
+        FloatingBarTitle = "Allain - Hub",
 
         UnlockMouseWhileOpen = true,
 
@@ -15458,6 +15460,186 @@ function Library:CreateWindow(WindowInfo)
 
     function Library:SetToggleButtonVisible(Visible: boolean)
         Window:SetToggleButtonVisible(Visible)
+    end
+
+    --// Floating status bar pill ("Allain - Hub • XX FPS"); draggable, shown by default
+    do
+        local ShowFloatingBar = WindowInfo.ShowFloatingBar ~= false
+        local FloatingBar = New("Frame", {
+            Name = "FloatingBar",
+            AnchorPoint = Vector2.new(0.5, 0),
+            AutomaticSize = Enum.AutomaticSize.X,
+            BackgroundColor3 = "BackgroundColor",
+            Position = UDim2.new(0.5, 0, 0, 12),
+            Size = UDim2.fromOffset(0, 32),
+            Visible = ShowFloatingBar,
+            ZIndex = 1,
+            Parent = Floats,
+        })
+        New("UICorner", {
+            CornerRadius = UDim.new(1, 0),
+            Parent = FloatingBar,
+        })
+        local FloatingBarStroke = New("UIStroke", {
+            Color = "OutlineColor",
+            Thickness = 1,
+            Parent = FloatingBar,
+        })
+        table.insert(
+            Library.Scales,
+            New("UIScale", {
+                Scale = Library.DPIScale,
+                Parent = FloatingBar,
+            })
+        )
+        New("UIPadding", {
+            PaddingLeft = UDim.new(0, 14),
+            PaddingRight = UDim.new(0, 14),
+            Parent = FloatingBar,
+        })
+        New("UIListLayout", {
+            FillDirection = Enum.FillDirection.Horizontal,
+            HorizontalAlignment = Enum.HorizontalAlignment.Center,
+            VerticalAlignment = Enum.VerticalAlignment.Center,
+            Padding = UDim.new(0, 8),
+            SortOrder = Enum.SortOrder.LayoutOrder,
+            Parent = FloatingBar,
+        })
+
+        local PillFont = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.SemiBold)
+        local BarTitleLabel = New("TextLabel", {
+            AutomaticSize = Enum.AutomaticSize.XY,
+            BackgroundTransparency = 1,
+            FontFace = PillFont,
+            LayoutOrder = 1,
+            Size = UDim2.fromOffset(0, 20),
+            Text = tostring(WindowInfo.FloatingBarTitle or "Allain - Hub"),
+            TextColor3 = "FontColor",
+            TextSize = 13,
+            Parent = FloatingBar,
+        })
+        New("TextLabel", {
+            AutomaticSize = Enum.AutomaticSize.XY,
+            BackgroundTransparency = 1,
+            FontFace = PillFont,
+            LayoutOrder = 2,
+            Size = UDim2.fromOffset(0, 20),
+            Text = "•",
+            TextColor3 = "MutedFontColor",
+            TextSize = 13,
+            Parent = FloatingBar,
+        })
+        local BarFpsLabel = New("TextLabel", {
+            AutomaticSize = Enum.AutomaticSize.XY,
+            BackgroundTransparency = 1,
+            FontFace = PillFont,
+            LayoutOrder = 3,
+            Size = UDim2.fromOffset(0, 20),
+            Text = "60 FPS",
+            TextColor3 = "MutedFontColor",
+            TextSize = 13,
+            Parent = FloatingBar,
+        })
+        local BarExtraDot = New("TextLabel", {
+            AutomaticSize = Enum.AutomaticSize.XY,
+            BackgroundTransparency = 1,
+            FontFace = PillFont,
+            LayoutOrder = 4,
+            Size = UDim2.fromOffset(0, 20),
+            Text = "•",
+            TextColor3 = "MutedFontColor",
+            TextSize = 13,
+            Visible = false,
+            Parent = FloatingBar,
+        })
+        local BarExtraLabel = New("TextLabel", {
+            AutomaticSize = Enum.AutomaticSize.XY,
+            BackgroundTransparency = 1,
+            FontFace = PillFont,
+            LayoutOrder = 5,
+            Size = UDim2.fromOffset(0, 20),
+            Text = "",
+            TextColor3 = "MutedFontColor",
+            TextSize = 13,
+            Visible = false,
+            Parent = FloatingBar,
+        })
+
+        Library:MakeDraggable(FloatingBar, FloatingBar, true, false, nil, true)
+        if not table.find(Library.DraggableElements, FloatingBar) then
+            table.insert(Library.DraggableElements, FloatingBar)
+        end
+
+        local FrameAccum = 0
+        local TimeAccum = 0
+        Library:GiveSignal(RunService.RenderStepped:Connect(function(dt)
+            if Library.Unloaded or not FloatingBar.Visible then
+                return
+            end
+            FrameAccum += 1
+            TimeAccum += dt
+            if TimeAccum >= 0.5 then
+                local fps = math.max(0, math.floor((FrameAccum / TimeAccum) + 0.5))
+                BarFpsLabel.Text = string.format("%d FPS", fps)
+                FrameAccum = 0
+                TimeAccum = 0
+            end
+        end))
+
+        local Camera = workspace.CurrentCamera
+        if Camera then
+            Library:GiveSignal(Camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+                if Library.Unloaded or not FloatingBar.Parent then
+                    return
+                end
+                local VP = Camera.ViewportSize
+                if VP.X < 100 or VP.Y < 100 then
+                    return
+                end
+                local BSize = FloatingBar.AbsoluteSize
+                local BAnchor = FloatingBar.AnchorPoint
+                local BPos = FloatingBar.Position
+                local Left = BPos.X.Scale * VP.X + BPos.X.Offset - BAnchor.X * BSize.X
+                local Top = BPos.Y.Scale * VP.Y + BPos.Y.Offset - BAnchor.Y * BSize.Y
+                local CL = math.clamp(Left, 6, math.max(6, VP.X - BSize.X - 6))
+                local CT = math.clamp(Top, 6, math.max(6, VP.Y - BSize.Y - 6))
+                FloatingBar.Position = UDim2.new(
+                    BPos.X.Scale, CL + BAnchor.X * BSize.X - BPos.X.Scale * VP.X,
+                    BPos.Y.Scale, CT + BAnchor.Y * BSize.Y - BPos.Y.Scale * VP.Y
+                )
+            end))
+        end
+
+        Library.FloatingBar = FloatingBar
+        WindowInfo.ShowFloatingBar = ShowFloatingBar
+
+        function Window:SetFloatingBarVisible(Visible: boolean)
+            WindowInfo.ShowFloatingBar = Visible == true
+            if Library.FloatingBar then
+                Library.FloatingBar.Visible = WindowInfo.ShowFloatingBar
+            end
+        end
+
+        function Library:SetFloatingBarVisible(Visible: boolean)
+            Window:SetFloatingBarVisible(Visible)
+        end
+
+        function Library:SetFloatingBarTitle(Title: string)
+            WindowInfo.FloatingBarTitle = tostring(Title or "Allain - Hub")
+            BarTitleLabel.Text = WindowInfo.FloatingBarTitle
+        end
+
+        function Library:SetFloatingBarExtra(Text: string?)
+            if type(Text) == "string" and Text ~= "" then
+                BarExtraLabel.Text = Text
+                BarExtraDot.Visible = true
+                BarExtraLabel.Visible = true
+            else
+                BarExtraLabel.Text = ""
+                BarExtraDot.Visible = false
+                BarExtraLabel.Visible = false
+            end
+        end
     end
 
     --// Execution \\--

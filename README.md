@@ -9,6 +9,7 @@ Keyless automation scripts for Roblox. One loadstring works for every supported 
 | Run a Sari-Sari Store | v0.2 (beta) |
 | Ride a Pet | v0.1 (beta) |
 | Bloxstrike | v0.1 |
+| Driving Empire | v0.3.0 |
 
 ## How to run
 
@@ -160,3 +161,15 @@ Beta. Early version while the game is being mapped out.
 - **Egg ESP**: shows every wild egg on the map through walls, even ones too far away to have loaded, with rarity colors, mutation, weight and distance. Filter by rarity, egg name or mutated only; the nearest 30 loaded eggs are highlighted. Max distance up to 20,000 studs.
 - **Anti-AFK**: prevents the 20-minute idle kick.
 - **Data Scan**: sends the game's structure to your Discord webhook for new features.
+
+## Driving Empire
+
+### Features
+
+- **Jobs Automation (`v0.2.1`)**:
+  - **Delivery Farm**: starts Delivery shifts (`RequestStartJobSession`), loads packages up to capacity (`DeliveryLocationInteracted`), and completes deliveries to `DeliveryTargetAnchor` / destination pads with live cash & trip tracking.
+  - **Criminal (Outlaw) Farm**: starts Outlaw shifts, busts spawned ATMs (`AttemptATMBustStart` + 5s `ProximityPrompt` hold), evades nearby Security officers automatically, pauses cleanly during jail/blackout, and delivers `CriminalMoneyBag` loot at `CriminalDropOffPoint`.
+  - **Security Farm**: starts Security shifts and investigates active Crime Scenes (`AttemptStartUsingCrimeScene` + `AttemptFinishUsingCrimeScene`), with optional automatic arresting of wanted Outlaws (`RequestArrestCriminal`).
+- **Races Tab**: Solo race track selector (`Circuit`, `Highway`, `Drag`, `Cross Country`, `Drawbridge`, `Around The Map`, `Sprint`) + Auto Race toggle and Multiplayer Auto Play layout (awaiting race scan capture).
+- **Player & Server Tools**: Anti-AFK, Low Power mode (disables 3D rendering), FPS Unlocker, Rejoin Same Server, Server Hop (avoids recently visited servers), and Auto-Reconnect.
+- **Data Scan (Local + Discord)**: Static Scan and Live Capture (`__namecall` return logging, `ProximityPrompt` inventory, `ModuleScript` listing, spawned objects, and GUI updates) saved directly to `Allain-Hub/scans/` and optionally uploaded to your Discord webhook.

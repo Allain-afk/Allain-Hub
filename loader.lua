@@ -44,6 +44,13 @@ local GAMES = {
 		placeIds = { 114234929420007 },
 		nameMatches = { "bloxstrike", "blox strike" },
 	},
+	{
+		name = "Driving Empire",
+		file = "games-obfuscated/driving-empire.obfuscated.lua",
+		gameIds = { 1202096104 },
+		placeIds = { 3351674303 },
+		nameMatches = { "driving empire" },
+	},
 }
 
 if not game:IsLoaded() then
