@@ -181,6 +181,9 @@ local Library = {
     Searching = false,
     GlobalSearch = false,
     LastSearchTab = nil,
+    LastAppliedSearch = "",
+    LastAppliedSearchTab = nil,
+    SearchDebounceToken = 0,
 
     --// Tabs \\--
     ActiveTab = nil,
@@ -240,11 +243,12 @@ local Library = {
 
     Animations = {
         ToggleWindow = false,
-        TabSwitch = false,
+        TabSwitch = true,
         Groupbox = false,
         Dropdown = false,
         KeyPicker = false
     },
+    ReducedMotion = false,
 
     --// States \\--
     Toggled = false,
@@ -424,6 +428,7 @@ local Templates = {
         ToggleButtonIcon = "layout-grid",
         ShowFloatingBar = true,
         FloatingBarTitle = "Allain - Hub",
+        FloatingBarIcon = "activity",
 
         UnlockMouseWhileOpen = true,
 
@@ -447,7 +452,7 @@ local Templates = {
         --// Animations \\--
         Animations = {
             ToggleWindow = true,
-            TabSwitch = false,
+            TabSwitch = true,
             Groupbox = false,
             Dropdown = false,
             KeyPicker = false,
@@ -995,7 +1000,7 @@ function Library:UpdateDependencyBoxes()
     end
 
     if Library.Searching then
-        Library:UpdateSearch(Library.SearchText)
+        Library:UpdateSearch(Library.SearchText, true)
     end
 end
 
@@ -1438,8 +1443,26 @@ local function ResetTab(Tab)
     end
 end
 
-function Library:UpdateSearch(SearchText)
+function Library:UpdateSearch(SearchText, Force: boolean?)
+    SearchText = tostring(SearchText or "")
     Library.SearchText = SearchText
+
+    local Search = NormalizeSearch(Trim(SearchText):lower())
+    if not Force
+        and Search == Library.LastAppliedSearch
+        and (Search == "" or Library.ActiveTab == Library.LastAppliedSearchTab)
+    then
+        return
+    end
+
+    if debug and debug.profilebegin then
+        debug.profilebegin("UI/Search")
+    end
+    local function FinishProfile()
+        if debug and debug.profileend then
+            debug.profileend()
+        end
+    end
 
     local TabsToSearch = {}
     for _, Tab in Library.Tabs do
@@ -1452,15 +1475,20 @@ function Library:UpdateSearch(SearchText)
         ResetTab(Tab)
     end
 
-    local Search = NormalizeSearch(SearchText:lower())
-    if Trim(Search) == "" then
+    if Search == "" then
         Library.Searching = false
         Library.LastSearchTab = nil
+        Library.LastAppliedSearch = ""
+        Library.LastAppliedSearchTab = nil
+        FinishProfile()
         return
     end
     if not Library.GlobalSearch and Library.ActiveTab and Library.ActiveTab.IsKeyTab then
         Library.Searching = false
         Library.LastSearchTab = nil
+        Library.LastAppliedSearch = ""
+        Library.LastAppliedSearchTab = Library.ActiveTab
+        FinishProfile()
         return
     end
 
@@ -1496,6 +1524,9 @@ function Library:UpdateSearch(SearchText)
     end
 
     local StayOnActive = ActiveHasVisible and ActiveScore >= BestScore
+    Library.LastAppliedSearch = Search
+    Library.LastAppliedSearchTab = if StayOnActive then Library.ActiveTab else (BestTab or Library.ActiveTab)
+
     if StayOnActive and Library.ActiveTab then
         Library.ActiveTab:RefreshSides()
     elseif BestTab then
@@ -1514,6 +1545,7 @@ function Library:UpdateSearch(SearchText)
     end
 
     Library.LastSearchTab = nil
+    FinishProfile()
 end
 
 function Library:GetSchemeColor(Index: string): any
@@ -1567,6 +1599,27 @@ function Library:GiveSignal(Connection: RBXScriptConnection | RBXScriptSignal)
     end
 
     return Connection
+end
+
+do
+    local Ok, Value = pcall(function()
+        return GuiService.ReducedMotionEnabled
+    end)
+    if Ok and typeof(Value) == "boolean" then
+        Library.ReducedMotion = Value
+    end
+
+    local SignalOk, ChangedSignal = pcall(GuiService.GetPropertyChangedSignal, GuiService, "ReducedMotionEnabled")
+    if SignalOk and ChangedSignal then
+        Library:GiveSignal(ChangedSignal:Connect(function()
+            local ReadOk, Current = pcall(function()
+                return GuiService.ReducedMotionEnabled
+            end)
+            if ReadOk and typeof(Current) == "boolean" then
+                Library.ReducedMotion = Current
+            end
+        end))
+    end
 end
 
 function IsValidCustomIcon(Icon: string)
@@ -2832,7 +2885,7 @@ function Library:PlayTabAnimation(Tab, Showing: boolean, OnComplete: (() -> ())?
     end
 
     local BaseZIndex = TabContainer.ZIndex
-    if not (Library.Animations and Library.Animations.TabSwitch) then
+    if Library.ReducedMotion or not (Library.Animations and Library.Animations.TabSwitch) then
         TabContainer.Visible = Showing
         TabContainer.Position = UDim2.fromScale(0, 0)
         TabContainer.ZIndex = BaseZIndex
@@ -4331,22 +4384,28 @@ function Library:AddTooltip(InfoStr: string, DisabledInfoStr: string, HoverInsta
         end
 
         --// Fade in from slightly below the cursor, then trail it with a little easing
-        local Current = CursorAnchor() + Vector2.new(0, 4)
+        local Current = if Library.ReducedMotion then CursorAnchor() else CursorAnchor() + Vector2.new(0, 4)
         TooltipLabel.Text = TooltipTable.Disabled and DisabledInfoStr or InfoStr
         TooltipLabel.Position = UDim2.fromOffset(Current.X, Current.Y)
-        TooltipLabel.BackgroundTransparency = 1
-        TooltipLabel.TextTransparency = 1
-        TooltipStroke.Transparency = 1
         TooltipLabel.Visible = true
         UpdateTooltipSize(true)
 
-        TweenService:Create(TooltipLabel, Library.HoverTweenInfo, {
-            BackgroundTransparency = 0,
-            TextTransparency = 0,
-        }):Play()
-        TweenService:Create(TooltipStroke, Library.HoverTweenInfo, {
-            Transparency = 0,
-        }):Play()
+        if Library.ReducedMotion then
+            TooltipLabel.BackgroundTransparency = 0
+            TooltipLabel.TextTransparency = 0
+            TooltipStroke.Transparency = 0
+        else
+            TooltipLabel.BackgroundTransparency = 1
+            TooltipLabel.TextTransparency = 1
+            TooltipStroke.Transparency = 1
+            TweenService:Create(TooltipLabel, Library.HoverTweenInfo, {
+                BackgroundTransparency = 0,
+                TextTransparency = 0,
+            }):Play()
+            TweenService:Create(TooltipStroke, Library.HoverTweenInfo, {
+                Transparency = 0,
+            }):Play()
+        end
 
         while
             (Library.Toggled or Library.ActiveLoading)
@@ -4355,7 +4414,9 @@ function Library:AddTooltip(InfoStr: string, DisabledInfoStr: string, HoverInsta
             and not (CurrentMenu and Library:MouseIsOverFrame(CurrentMenu.Menu, Mouse))
         do
             local DeltaTime = RunService.RenderStepped:Wait()
-            Current = Current:Lerp(CursorAnchor(), math.clamp(DeltaTime * 22, 0, 1))
+            Current = if Library.ReducedMotion
+                then CursorAnchor()
+                else Current:Lerp(CursorAnchor(), 1 - math.exp(-22 * DeltaTime))
             TooltipLabel.Position = UDim2.fromOffset(Current.X, Current.Y)
         end
 
@@ -6786,16 +6847,31 @@ do
             Parent = Container,
         })
 
-        function Label:Display()
-            if not Label.DoesWrap then
-                return
+        local Displaying = false
+
+        function Label:Display(): boolean
+            if not Label.DoesWrap or Displaying then
+                return false
             end
 
             local Width = TextLabel.AbsoluteSize.X / Library.DPIScale
-            if Width <= 0 then return end
+            if Width <= 0 then
+                return false
+            end
 
-            local _, Y = Library:GetTextBounds(Label.Text, TextLabel.FontFace, TextLabel.TextSize, Width)
-            TextLabel.Size = UDim2.new(1, 0, 0, Y + 4)
+            Displaying = true
+            local Ok, _, Y = pcall(Library.GetTextBounds, Library, Label.Text, TextLabel.FontFace, TextLabel.TextSize, Width)
+            Displaying = false
+            if not Ok or typeof(Y) ~= "number" then
+                return false
+            end
+
+            local TargetHeight = Y + 4
+            if TextLabel.Size.Y.Offset ~= TargetHeight then
+                TextLabel.Size = UDim2.new(1, 0, 0, TargetHeight)
+                return true
+            end
+            return false
         end
 
         function Label:SetVisible(Visible: boolean)
@@ -6814,23 +6890,30 @@ do
             Label.Text = Text
             TextLabel.Text = Text
 
-            Label:Display()
-            Groupbox:Resize()
+            local HeightChanged = Label:Display()
+            if HeightChanged then
+                Groupbox:Resize()
+            end
         end
 
         if Label.DoesWrap then
             Label:Display()
 
-            local Last = TextLabel.AbsoluteSize
+            local LastWidth = math.floor(TextLabel.AbsoluteSize.X + 0.5)
             table.insert(Label.Connections, TextLabel:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-                if TextLabel.AbsoluteSize == Last then
+                if Displaying or Label.Destroyed then
                     return
                 end
 
-                Label:Display()
-                Last = TextLabel.AbsoluteSize
+                local CurrentWidth = math.floor(TextLabel.AbsoluteSize.X + 0.5)
+                if CurrentWidth == LastWidth or CurrentWidth <= 0 then
+                    return
+                end
 
-                Groupbox:Resize()
+                LastWidth = CurrentWidth
+                if Label:Display() then
+                    Groupbox:Resize()
+                end
             end))
         else
             New("UIListLayout", {
@@ -10752,9 +10835,26 @@ do
             DependencyBoxes = {}
         }
 
+        local Resizing = false
+        local ResizeQueued = false
+
         function Depbox:Resize()
-            DepboxContainer.Size = UDim2.new(1, 0, 0, DepboxList.AbsoluteContentSize.Y / Library.DPIScale)
-            Groupbox:Resize()
+            if Resizing or Depbox.Destroyed then
+                return
+            end
+
+            Resizing = true
+            local Ok, Err = pcall(function()
+                local TargetY = DepboxList.AbsoluteContentSize.Y / Library.DPIScale
+                if DepboxContainer.Size.Y.Offset ~= TargetY then
+                    DepboxContainer.Size = UDim2.new(1, 0, 0, TargetY)
+                end
+                Groupbox:Resize()
+            end)
+            Resizing = false
+            if not Ok then
+                error(Err, 0)
+            end
         end
 
         function Depbox:Update(CancelSearch)
@@ -10796,16 +10896,22 @@ do
                     Depbox:Resize()
                 end)
             elseif not CancelSearch then
-                Library:UpdateSearch(Library.SearchText)
+                Library:UpdateSearch(Library.SearchText, true)
             end
         end
 
         table.insert(Depbox.Connections, DepboxList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-            if not Depbox.Visible then
+            if not Depbox.Visible or Depbox.Destroyed or Resizing or ResizeQueued then
                 return
             end
 
-            Depbox:Resize()
+            ResizeQueued = true
+            task.defer(function()
+                ResizeQueued = false
+                if Depbox.Visible and not Depbox.Destroyed then
+                    Depbox:Resize()
+                end
+            end)
         end))
 
         function Depbox:SetupDependencies(Dependencies)
@@ -10966,7 +11072,7 @@ do
                 DepGroupboxContainer.Visible = true
                 DepGroupbox:Resize()
             elseif not CancelSearch then
-                Library:UpdateSearch(Library.SearchText)
+                Library:UpdateSearch(Library.SearchText, true)
             end
         end
 
@@ -12212,6 +12318,10 @@ function Library:CreateWindow(WindowInfo)
             TweenService:Create(SearchBox, Library.HoverTweenInfo, {
                 BackgroundTransparency = 0.4,
             }):Play()
+            if NormalizeSearch(Trim(SearchBox.Text):lower()) ~= Library.LastAppliedSearch then
+                Library.SearchDebounceToken += 1
+                Library:UpdateSearch(SearchBox.Text)
+            end
         end))
 
         local SearchIcon = Library:GetIcon("search")
@@ -12343,7 +12453,14 @@ function Library:CreateWindow(WindowInfo)
 
     --// Window Table \\--
     local Window = {}
-    local Fading = false
+    local ToggleSeq = 0
+    local FadeActive = false
+    local FadeTargets = nil
+    local function InvalidateFadeTargets()
+        FadeTargets = nil
+    end
+    Library:GiveSignal(MainFrame.DescendantAdded:Connect(InvalidateFadeTargets))
+    Library:GiveSignal(MainFrame.DescendantRemoving:Connect(InvalidateFadeTargets))
 
     local function SetUICorner(UICorner, Corner, HalfValue)
         local Current = UICorner[Corner]
@@ -12682,6 +12799,7 @@ function Library:CreateWindow(WindowInfo)
     end
 
     function Window:AddTab(...)
+        InvalidateFadeTargets()
         local Name = nil
         local Icon = nil
         local Description = nil
@@ -13395,6 +13513,7 @@ function Library:CreateWindow(WindowInfo)
         end
 
         function Tab:AddGroupbox(Info)
+            InvalidateFadeTargets()
             Info = Library:Validate(Info, Templates.Groupbox)
 
             if typeof(Info.Side) == "string" then
@@ -13596,15 +13715,23 @@ function Library:CreateWindow(WindowInfo)
 
             local ResizeTween
             local CollapseArrowTween
+            local Resizing = false
+            local ResizeQueued = false
+            local LastBoxHolderY = nil
 
             local function RefreshBoxHolderLayout()
+                local TargetY = BoxHolderList.AbsoluteContentSize.Y / Library.DPIScale + 8
+                if LastBoxHolderY == TargetY and BoxHolder.AutomaticSize == Enum.AutomaticSize.Y then
+                    return
+                end
+                LastBoxHolderY = TargetY
                 BoxHolder.AutomaticSize = Enum.AutomaticSize.None
-                BoxHolder.Size = UDim2.new(1, 0, 0, BoxHolderList.AbsoluteContentSize.Y / Library.DPIScale + 8)
+                BoxHolder.Size = UDim2.new(1, 0, 0, TargetY)
                 BoxHolder.AutomaticSize = Enum.AutomaticSize.Y
             end
             Groupbox.RefreshBoxHolderLayout = RefreshBoxHolderLayout
 
-            function Groupbox:Resize()
+            local function ApplyGroupboxResize()
                 if ResizeTween then
                     StopTween(ResizeTween, true)
                     ResizeTween = nil
@@ -13653,12 +13780,31 @@ function Library:CreateWindow(WindowInfo)
                 end
             end
 
-            table.insert(Groupbox.Connections, GroupboxList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-                if Groupbox.Visible == false or Groupbox.Destroyed then
+            function Groupbox:Resize()
+                if Resizing or Groupbox.Destroyed then
                     return
                 end
 
-                Groupbox:Resize()
+                Resizing = true
+                local Ok, Err = pcall(ApplyGroupboxResize)
+                Resizing = false
+                if not Ok then
+                    error(Err, 0)
+                end
+            end
+
+            table.insert(Groupbox.Connections, GroupboxList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+                if Groupbox.Visible == false or Groupbox.Destroyed or Resizing or ResizeQueued then
+                    return
+                end
+
+                ResizeQueued = true
+                task.defer(function()
+                    ResizeQueued = false
+                    if Groupbox.Visible ~= false and not Groupbox.Destroyed then
+                        Groupbox:Resize()
+                    end
+                end)
             end))
 
             function Groupbox:SetDescription(Description: string | nil)
@@ -13786,7 +13932,7 @@ function Library:CreateWindow(WindowInfo)
                 SyncPopOutVisibility(Groupbox)
 
                 if Visible == true and Library.Searching then
-                    Library:UpdateSearch(Library.SearchText)
+                    Library:UpdateSearch(Library.SearchText, true)
                 end
             end
 
@@ -14009,6 +14155,7 @@ function Library:CreateWindow(WindowInfo)
     end
 
     function Window:AddKeyTab(...)
+        InvalidateFadeTargets()
         local Name = nil
         local Icon = nil
         local Description = nil
@@ -15084,7 +15231,38 @@ function Library:CreateWindow(WindowInfo)
 
     local OpenPosition = MainFrame.Position
 
-    local function FadeInstance(Desc, Properties)
+    local function GetFadeTargets()
+        if FadeTargets then
+            return FadeTargets
+        end
+
+        local List = {
+            { Instance = MainFrame, Props = GuiProperties },
+        }
+        for _, Desc in MainFrame:GetDescendants() do
+            if Desc == TopBar then
+                continue
+            end
+
+            if Desc:IsA("GuiObject") then
+                local ClassName = Desc.ClassName
+                if ClassName == "ImageLabel" or ClassName == "ImageButton" then
+                    table.insert(List, { Instance = Desc, Props = ImageProperties })
+                elseif ClassName == "TextLabel" or ClassName == "TextBox" or ClassName == "TextButton" then
+                    table.insert(List, { Instance = Desc, Props = TextProperties })
+                else
+                    table.insert(List, { Instance = Desc, Props = GuiProperties })
+                end
+            elseif Desc.ClassName == "UIStroke" then
+                table.insert(List, { Instance = Desc, Props = StrokeProperties })
+            end
+        end
+
+        FadeTargets = List
+        return List
+    end
+
+    local function FadeInstance(Desc, Properties, PreserveSnapshot: boolean?)
         local Cache = TransparencyCache[Desc]
         if not Cache then
             Cache = {}
@@ -15092,7 +15270,7 @@ function Library:CreateWindow(WindowInfo)
         end
 
         for _, Prop in Properties do
-            if not Library.Toggled then
+            if not Library.Toggled and (not PreserveSnapshot or Cache[Prop] == nil) then
                 Cache[Prop] = Desc[Prop]
             end
 
@@ -15105,10 +15283,6 @@ function Library:CreateWindow(WindowInfo)
     end
 
     function Window:Toggle(Value: boolean?)
-        if Fading then
-            return
-        end
-
         if Library.ActiveLoading then
             if Value == true then
                 return
@@ -15125,58 +15299,55 @@ function Library:CreateWindow(WindowInfo)
             Library.Toggled = not Library.Toggled
         end
 
+        ToggleSeq += 1
+        local CurrentToggleSeq = ToggleSeq
+
         SetWeatherShown(Library.Toggled)
 
-        if Library.Animations and Library.Animations.ToggleWindow == true then
+        if not Library.ReducedMotion and Library.Animations and Library.Animations.ToggleWindow == true then
             local FadeTime = Library.WindowAnimationInfo.Time
-            Fading = true
+            local WasFading = FadeActive
+            FadeActive = true
 
             --// Everything fades together while the window drifts a few pixels down (out) or up (in)
             local Drift = UDim2.fromOffset(0, Library.WindowSlideOffset)
             if Library.Toggled then
-                MainFrame.Position = OpenPosition + Drift
+                if not MainFrame.Visible then
+                    MainFrame.Position = OpenPosition + Drift
+                end
                 MainFrame.Visible = true
 
                 TweenService:Create(MainFrame, Library.WindowAnimationInfo, {
                     Position = OpenPosition,
                 }):Play()
             else
-                OpenPosition = MainFrame.Position
+                if not WasFading then
+                    OpenPosition = MainFrame.Position
+                end
 
                 TweenService:Create(MainFrame, Library.WindowAnimationInfo, {
                     Position = OpenPosition + Drift,
                 }):Play()
             end
 
-            FadeInstance(MainFrame, { "BackgroundTransparency" })
-
-            for _, Instance in MainFrame:GetDescendants() do
-                if Instance == TopBar then
-                    continue
-                end
-
-                if Instance:IsA("GuiObject") then
-                    local ClassName = Instance.ClassName
-                    if ClassName == "ImageLabel" or ClassName == "ImageButton" then
-                        FadeInstance(Instance, ImageProperties)
-                    elseif ClassName == "TextLabel" or ClassName == "TextBox" or ClassName == "TextButton" then
-                        FadeInstance(Instance, TextProperties)
-                    else
-                        FadeInstance(Instance, GuiProperties)
-                    end
-                elseif Instance.ClassName == "UIStroke" then
-                    FadeInstance(Instance, StrokeProperties)
+            for _, Entry in GetFadeTargets() do
+                if Entry.Instance.Parent then
+                    FadeInstance(Entry.Instance, Entry.Props, WasFading)
                 end
             end
 
             task.delay(FadeTime, function()
+                if ToggleSeq ~= CurrentToggleSeq then
+                    return
+                end
                 MainFrame.Visible = Library.Toggled
                 if not Library.Toggled then
                     MainFrame.Position = OpenPosition
                 end
-                Fading = false
+                FadeActive = false
             end)
         else
+            FadeActive = false
             MainFrame.Visible = Library.Toggled
         end
 
@@ -15472,7 +15643,7 @@ function Library:CreateWindow(WindowInfo)
             BackgroundColor3 = "BackgroundColor",
             Position = UDim2.new(0.5, 0, 0, 12),
             Size = UDim2.fromOffset(0, 32),
-            Visible = ShowFloatingBar,
+            Visible = false,
             ZIndex = 1,
             Parent = Floats,
         })
@@ -15485,13 +15656,11 @@ function Library:CreateWindow(WindowInfo)
             Thickness = 1,
             Parent = FloatingBar,
         })
-        table.insert(
-            Library.Scales,
-            New("UIScale", {
-                Scale = Library.DPIScale,
-                Parent = FloatingBar,
-            })
-        )
+        local FloatingBarScale = New("UIScale", {
+            Scale = Library.DPIScale,
+            Parent = FloatingBar,
+        })
+        table.insert(Library.Scales, FloatingBarScale)
         New("UIPadding", {
             PaddingLeft = UDim.new(0, 14),
             PaddingRight = UDim.new(0, 14),
@@ -15507,6 +15676,13 @@ function Library:CreateWindow(WindowInfo)
         })
 
         local PillFont = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.SemiBold)
+        local BarIcon = New("ImageLabel", {
+            ImageColor3 = "FontColor",
+            LayoutOrder = 0,
+            Size = UDim2.fromOffset(14, 14),
+            Visible = false,
+            Parent = FloatingBar,
+        })
         local BarTitleLabel = New("TextLabel", {
             AutomaticSize = Enum.AutomaticSize.XY,
             BackgroundTransparency = 1,
@@ -15530,14 +15706,15 @@ function Library:CreateWindow(WindowInfo)
             Parent = FloatingBar,
         })
         local BarFpsLabel = New("TextLabel", {
-            AutomaticSize = Enum.AutomaticSize.XY,
+            AutomaticSize = Enum.AutomaticSize.None,
             BackgroundTransparency = 1,
             FontFace = PillFont,
             LayoutOrder = 3,
-            Size = UDim2.fromOffset(0, 20),
+            Size = UDim2.fromOffset(56, 20),
             Text = "60 FPS",
             TextColor3 = "MutedFontColor",
             TextSize = 13,
+            TextXAlignment = Enum.TextXAlignment.Right,
             Parent = FloatingBar,
         })
         local BarExtraDot = New("TextLabel", {
@@ -15565,13 +15742,54 @@ function Library:CreateWindow(WindowInfo)
             Parent = FloatingBar,
         })
 
+        local function ApplyFloatingBarIcon(IconName: any)
+            WindowInfo.FloatingBarIcon = IconName
+            local Icon = if IconName ~= nil and IconName ~= false and IconName ~= ""
+                then Library:GetCustomIcon(IconName)
+                else nil
+            if Icon then
+                Library:ApplyLucideIcon(BarIcon, Icon)
+                BarIcon.Visible = true
+            else
+                BarIcon.Visible = false
+                BarIcon.Image = ""
+                local FontGlyph = BarIcon:FindFirstChild("__IconFont")
+                if FontGlyph and FontGlyph:IsA("GuiObject") then
+                    FontGlyph.Visible = false
+                end
+            end
+        end
+
+        ApplyFloatingBarIcon(if WindowInfo.FloatingBarIcon == nil then "activity" else WindowInfo.FloatingBarIcon)
+        FloatingBar.Visible = ShowFloatingBar
+
         Library:MakeDraggable(FloatingBar, FloatingBar, true, false, nil, true)
         if not table.find(Library.DraggableElements, FloatingBar) then
             table.insert(Library.DraggableElements, FloatingBar)
         end
 
+        FloatingBar.InputBegan:Connect(function(Input: InputObject)
+            if not Library.ReducedMotion and IsClickInput(Input) then
+                TweenService:Create(FloatingBarScale, Library.PressTweenInfo, {
+                    Scale = Library.DPIScale * 0.95,
+                }):Play()
+            end
+        end)
+        FloatingBar.InputEnded:Connect(function(Input: InputObject)
+            if IsMouseInput(Input) then
+                if Library.ReducedMotion then
+                    FloatingBarScale.Scale = Library.DPIScale
+                else
+                    TweenService:Create(FloatingBarScale, Library.GlideTweenInfo, {
+                        Scale = Library.DPIScale,
+                    }):Play()
+                end
+            end
+        end)
+
         local FrameAccum = 0
         local TimeAccum = 0
+        local LastFpsText = "60 FPS"
         Library:GiveSignal(RunService.RenderStepped:Connect(function(dt)
             if Library.Unloaded or not FloatingBar.Visible then
                 return
@@ -15580,7 +15798,11 @@ function Library:CreateWindow(WindowInfo)
             TimeAccum += dt
             if TimeAccum >= 0.5 then
                 local fps = math.max(0, math.floor((FrameAccum / TimeAccum) + 0.5))
-                BarFpsLabel.Text = string.format("%d FPS", fps)
+                local Formatted = string.format("%d FPS", fps)
+                if Formatted ~= LastFpsText then
+                    LastFpsText = Formatted
+                    BarFpsLabel.Text = Formatted
+                end
                 FrameAccum = 0
                 TimeAccum = 0
             end
@@ -15640,11 +15862,38 @@ function Library:CreateWindow(WindowInfo)
                 BarExtraLabel.Visible = false
             end
         end
+
+        function Window:SetFloatingBarIcon(IconName: any)
+            ApplyFloatingBarIcon(IconName)
+        end
+
+        function Library:SetFloatingBarIcon(IconName: any)
+            ApplyFloatingBarIcon(IconName)
+        end
     end
 
     --// Execution \\--
     Library:GiveSignal(SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
-        Library:UpdateSearch(SearchBox.Text)
+        local RawText = SearchBox.Text
+        Library.SearchText = RawText
+        Library.SearchDebounceToken += 1
+        local Token = Library.SearchDebounceToken
+
+        local Normalized = NormalizeSearch(Trim(RawText):lower())
+        if Normalized == "" then
+            Library:UpdateSearch(RawText)
+            return
+        end
+        if Normalized == Library.LastAppliedSearch and Library.ActiveTab == Library.LastAppliedSearchTab then
+            return
+        end
+
+        task.delay(0.08, function()
+            if Library.Unloaded or Library.SearchDebounceToken ~= Token then
+                return
+            end
+            Library:UpdateSearch(SearchBox.Text)
+        end)
     end))
 
     Library:GiveSignal(UserInputService.InputBegan:Connect(function(Input: InputObject)
@@ -16497,6 +16746,10 @@ function Library:Unload()
 
     table.clear(TransparencyCache)
     table.clear(ActiveTabTweens)
+
+    Library.SearchDebounceToken += 1
+    Library.LastAppliedSearch = ""
+    Library.LastAppliedSearchTab = nil
 
     Library.Toggle = function(...) end
     Library.ScreenGui = nil

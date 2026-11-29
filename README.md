@@ -9,7 +9,7 @@ Keyless automation scripts for Roblox. One loadstring works for every supported 
 | Run a Sari-Sari Store | v0.2 (beta) |
 | Ride a Pet | v0.1 (beta) |
 | Bloxstrike | v0.1 |
-| Driving Empire | v0.3.0 |
+| Driving Empire | v0.3.6 |
 
 ## How to run
 
@@ -166,8 +166,8 @@ Beta. Early version while the game is being mapped out.
 
 ### Features
 
-- **Jobs Automation (`v0.2.1`)**:
-  - **Delivery Farm**: starts Delivery shifts (`RequestStartJobSession`), loads packages up to capacity (`DeliveryLocationInteracted`), and completes deliveries to `DeliveryTargetAnchor` / destination pads with live cash & trip tracking.
+- **Jobs Automation (`v0.3.6`)**:
+  - **Delivery Farm**: supports **On Foot** and **Vehicle + Trailer** transport modes (`SemiHitchAttachment` / `GooseHitchAttachment` / `HitchAttachment` detection with cached-root lockstep glide, automatic anti-drift braking while loading/dropping off, and softer landings), automatically starts Delivery shifts (`SetDeliveryMode` + `RequestStartJobSession` with `DeliveryJobPad` `JobPadPrompt` hold fallback), resolves pickup & drop-off targets cleanly (`DeliveryLocationEffects`, `DeliveryTargetAnchor`, `DestinationTrackedChanged`, and hub `DeliveryJobPad` fallback), loads packages up to capacity (`DeliveryLocationInteracted`), and completes deliveries with streaming wait & safe drop-off pacing.
   - **Criminal (Outlaw) Farm**: starts Outlaw shifts, busts spawned ATMs (`AttemptATMBustStart` + 5s `ProximityPrompt` hold), evades nearby Security officers automatically, pauses cleanly during jail/blackout, and delivers `CriminalMoneyBag` loot at `CriminalDropOffPoint`.
   - **Security Farm**: starts Security shifts and investigates active Crime Scenes (`AttemptStartUsingCrimeScene` + `AttemptFinishUsingCrimeScene`), with optional automatic arresting of wanted Outlaws (`RequestArrestCriminal`).
 - **Races Tab**: Solo race track selector (`Circuit`, `Highway`, `Drag`, `Cross Country`, `Drawbridge`, `Around The Map`, `Sprint`) + Auto Race toggle and Multiplayer Auto Play layout (awaiting race scan capture).

@@ -1011,6 +1011,8 @@ export type Window = {
     SetBackgroundImage: (self: Window, Image: string) -> (),
     SetUsername: (self: Window, Username: string?) -> (),
     SetToggleButtonVisible: (self: Window, Visible: boolean) -> (),
+    SetFloatingBarVisible: (self: Window, Visible: boolean) -> (),
+    SetFloatingBarIcon: (self: Window, IconName: (string | number | boolean)?) -> (),
     SetBadge: (self: Window, Badge: string?) -> (),
     SetFooter: (self: Window, Footer: string) -> (),
     SetFooterLeft: (self: Window, Text: string?) -> (),
@@ -1071,6 +1073,7 @@ export type Library = {
         Dropdown: boolean,
         KeyPicker: boolean,
     },
+    ReducedMotion: boolean,
     Toggled: boolean,
     Unloaded: boolean,
     Labels: { [string | number]: Label },
@@ -1104,7 +1107,7 @@ export type Library = {
 
     -- Methods
     UpdateDependencyBoxes: (self: Library) -> (),
-    UpdateSearch: (self: Library, SearchText: string) -> (),
+    UpdateSearch: (self: Library, SearchText: string, Force: boolean?) -> (),
     AddToRegistry: (self: Library, Instance: GuiObject, Properties: { [string]: string | () -> Color3 }) -> (),
     RemoveFromRegistry: (self: Library, Instance: GuiObject) -> (),
     UpdateColorsUsingRegistry: (self: Library) -> (),
@@ -1252,6 +1255,9 @@ export type Library = {
             FooterLeft: string?,
             FooterRight: string?,
             ToggleButtonIcon: string?,
+            ShowFloatingBar: boolean?,
+            FloatingBarTitle: string?,
+            FloatingBarIcon: (string | number | boolean)?,
             UnlockMouseWhileOpen: boolean?,
             EnableSidebarResize: boolean?,
             EnableCompacting: boolean?,
@@ -1287,6 +1293,11 @@ export type Library = {
         }
     ) -> Window,
     Toggle: (self: Library, Value: boolean?) -> (),
+    SetToggleButtonVisible: (self: Library, Visible: boolean) -> (),
+    SetFloatingBarVisible: (self: Library, Visible: boolean) -> (),
+    SetFloatingBarTitle: (self: Library, Title: string) -> (),
+    SetFloatingBarExtra: (self: Library, Text: string?) -> (),
+    SetFloatingBarIcon: (self: Library, IconName: (string | number | boolean)?) -> (),
 }
 
 return nil
