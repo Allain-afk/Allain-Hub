@@ -4,7 +4,7 @@ Keyless automation scripts for Roblox. One loadstring works for every supported 
 
 | Game | Version |
 | --- | --- |
-| Break and Steal an Egg | v3.3.5 |
+| Break and Steal an Egg | v4.0.0 |
 | Steal a Balut | v0.2 (beta) |
 | Run a Sari-Sari Store | v0.2 (beta) |
 | Ride a Pet | v0.1 (beta) |
