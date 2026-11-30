@@ -31,6 +31,13 @@ local GAMES = {
 		nameMatches = { "run a sari sari", "run a sari-sari" }, -- not "My Sari-Sari Store" (different game)
 	},
 	{
+		name = "Karinderya",
+		file = "games-obfuscated/karinderya.obfuscated.lua",
+		gameIds = { 10648820673 },
+		placeIds = { 116497287371701 },
+		nameMatches = { "karinderya" },
+	},
+	{
 		name = "Ride a Pet",
 		file = "games-obfuscated/ride-a-pet.obfuscated.lua",
 		gameIds = { 10035204815 },

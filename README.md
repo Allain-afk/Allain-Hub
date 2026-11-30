@@ -7,6 +7,7 @@ Keyless automation scripts for Roblox. One loadstring works for every supported 
 | Break and Steal an Egg | v4.0.0 |
 | Steal a Balut | v0.2 (beta) |
 | Run a Sari-Sari Store | v0.2 (beta) |
+| Karinderya | v0.1 |
 | Ride a Pet | v0.1 (beta) |
 | Bloxstrike | v0.1 |
 | Driving Empire | v0.3.6 |
@@ -140,6 +141,43 @@ Coming next: Auto E-Load, Auto Pay Electricity Bill, Auto New Branch, Auto Unloc
 | H | Auto Serve |
 | J | Auto Restock |
 | F | Fly |
+
+## Karinderya
+
+First release. Uses the same prompts and remotes a player uses; movement stays at your normal in-game speed.
+
+### Features
+
+**Automation**
+- **Auto Take Order**: uses the counter's Take Order prompt and reads the customer's order with `GetCounterInfo` / `CounterSnapshot`.
+- **Auto Seat Customers**: assigns each customer to a free seat at your closest owned table with `AssignNPC` (seating is confirmed before the next order is taken).
+- **Auto Serve Food**: picks cooked plates off the `Serve` rack and walks them to the correct table and chair (`Serve1` / `Serve2`), matching the plate's `OrderKey` to the seated customer.
+- **Auto Open 24/7**: turns the sign back to Open when the store closes, including at night.
+- **Auto Wash Dishes**: holds the Sink Wash prompt while dirty dishes are stacked (the 30s hold the game expects).
+- **Auto Clean Trash**: holds the Clean Up prompt on nearby trash piles (2.2s each), with a configurable radius.
+- **Auto Trash Bags (beta)**: picks up garbage bags and throws them in the Garbage Truck.
+- **Auto Catch Runaways**: chases customers who run off and uses `RunawaySwing` + `HitRunawayEvent` with your Pan (or another weapon).
+- **Auto Restock (beta)**: buys low ingredients at the Grocery. The `BuyIngredient` argument shape isn't in the scans yet, so it verifies the count actually moved and backs off if it didn't (Rice, Egg and Condiments by default, or every ingredient).
+- **Return When Idle**: walks back to your counter when nothing else needs doing.
+
+**Visuals**
+- **Objective ESP**: ready plates (green), customers waiting for food (yellow), dirty dishes (blue), trash piles (orange) and runaway customers (red).
+
+**Player & Alerts**
+- Walk speed, jump power, noclip, fly (WASD, Space up, Left Ctrl down), Anti-AFK.
+- FPS Boost: Unlock FPS, Potato Mode, no shadows / effects / particles, lowest graphics quality. Everything is restored when turned off.
+- Discord webhook session summaries and the shared Data Scan (static scan + live capture) for filling in the remaining features.
+
+### Default keybinds
+
+| Key | Toggles |
+| --- | --- |
+| RightControl | Menu |
+| H | Auto Take Order |
+| G | Objective ESP |
+| F | Fly |
+
+Coming next: softdrink orders, Ihaw grill, workers/permits and auto furniture upgrades.
 
 ## Executor requirements
 
