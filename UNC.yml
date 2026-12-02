@@ -45,6 +45,10 @@ globals:
     args:
       - type:
           display: Instance
+  readfile:
+    args:
+      - type: string
+    must_use: true
   setclipboard:
     args:
       - type: string
