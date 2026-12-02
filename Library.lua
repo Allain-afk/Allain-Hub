@@ -288,14 +288,14 @@ local Library = {
     --// FontMedium and FontBold are derived from these when a theme omits them
     IsLightTheme = false,
     Scheme = {
-        BackgroundColor = Color3.fromRGB(14, 14, 15),
-        MainColor = Color3.fromRGB(20, 20, 22),
-        AccentColor = Color3.fromRGB(232, 232, 236),
-        OutlineColor = Color3.fromRGB(36, 36, 39),
-        FontColor = Color3.fromRGB(236, 236, 240),
-        Font = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium),
+        BackgroundColor = Color3.fromRGB(18, 17, 22),
+        MainColor = Color3.fromRGB(28, 27, 34),
+        AccentColor = Color3.fromRGB(157, 92, 255),
+        OutlineColor = Color3.fromRGB(58, 56, 70),
+        FontColor = Color3.fromRGB(242, 240, 246),
+        Font = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Medium),
 
-        RedColor = Color3.fromRGB(255, 50, 50),
+        RedColor = Color3.fromRGB(255, 95, 87),
         DestructiveColor = Color3.fromRGB(220, 38, 38),
         DarkColor = Color3.new(0, 0, 0),
         WhiteColor = Color3.new(1, 1, 1),
@@ -11668,13 +11668,15 @@ function Library:CreateWindow(WindowInfo)
 
     local TabButtonsStyle = WindowInfo.TabButtonsStyle
 
-    --// Shell layout: header, tab strip, content, footer
-    local WindowPadding = 10
-    local HeaderHeight = 44
-    local TabBarHeight = 30
-    local FooterHeight = 28
-    local SearchWidth = 150
-    local ContentTop = HeaderHeight + TabBarHeight + 8
+    --// Shell layout: macOS glass header + left MENU sidebar + bottom user profile + content
+    local WindowPadding = 12
+    local HeaderHeight = 64
+    local SidebarWidth = Library.IsMobile and 126 or 162
+    local ProfileHeight = 56
+    local TabBarHeight = 32
+    local FooterHeight = 24
+    local SearchWidth = 144
+    local ContentTop = HeaderHeight + 6
 
     --// Grip sits in the footer's corner, inset further as the window corner rounds
     local function GetResizeGripPosition(Radius: number): UDim2
@@ -11993,6 +11995,7 @@ function Library:CreateWindow(WindowInfo)
 
         MainFrame = New("TextButton", {
             BackgroundColor3 = "BackgroundColor",
+            BackgroundTransparency = 0.22,
             Name = "Main",
             Text = "",
             Position = WindowInfo.Position,
@@ -12003,7 +12006,7 @@ function Library:CreateWindow(WindowInfo)
         table.insert(
             Library.Corners,
             New("UICorner", {
-                CornerRadius = UDim.new(0, WindowInfo.CornerRadius),
+                CornerRadius = UDim.new(0, math.max(WindowInfo.CornerRadius, 12)),
                 Parent = MainFrame,
             })
         )
@@ -12014,14 +12017,82 @@ function Library:CreateWindow(WindowInfo)
                 Parent = MainFrame,
             })
         )
-        Library:AddOutline(MainFrame)
-
-        --// The sidebar divider only exists so sidebar APIs keep working; tabs live in the top bar
-        DividerLine = New("Frame", {
-            BackgroundColor3 = "OutlineColor",
-            Size = UDim2.fromOffset(0, 0),
-            Visible = false,
+        --// Frosted glass rim + subtle top-light gradient
+        New("UIStroke", {
+            ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+            Color = Color3.new(1, 1, 1),
+            Thickness = 1,
+            Transparency = 0.72,
             Parent = MainFrame,
+        })
+        New("UIGradient", {
+            Rotation = 90,
+            Color = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+                ColorSequenceKeypoint.new(0.45, Color3.fromRGB(220, 220, 232)),
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(185, 185, 200)),
+            }),
+            Parent = MainFrame,
+        })
+
+        --// Soft ambient drop shadow synced to MainFrame
+        local WindowShadow = New("ImageLabel", {
+            BackgroundTransparency = 1,
+            Image = "rbxassetid://6015897843",
+            ImageColor3 = Color3.new(0, 0, 0),
+            ImageTransparency = 0.78,
+            ScaleType = Enum.ScaleType.Slice,
+            SliceCenter = Rect.new(49, 49, 450, 450),
+            Visible = false,
+            ZIndex = 0,
+            Parent = ScreenGui,
+        })
+        local function SyncWindowShadow()
+            if not (WindowShadow and MainFrame) then
+                return
+            end
+            WindowShadow.Visible = MainFrame.Visible
+            WindowShadow.Position = UDim2.fromOffset(MainFrame.AbsolutePosition.X - 22, MainFrame.AbsolutePosition.Y - 14)
+            WindowShadow.Size = UDim2.fromOffset(MainFrame.AbsoluteSize.X + 44, MainFrame.AbsoluteSize.Y + 44)
+        end
+        for _, propName in ipairs({ "AbsolutePosition", "AbsoluteSize", "Visible" }) do
+            Library:GiveSignal(MainFrame:GetPropertyChangedSignal(propName):Connect(SyncWindowShadow))
+        end
+        task.defer(SyncWindowShadow)
+
+        --// Faded vertical divider separating left MENU sidebar from content
+        DividerLine = New("Frame", {
+            BackgroundColor3 = Color3.new(1, 1, 1),
+            BackgroundTransparency = 0.65,
+            Position = UDim2.fromOffset(SidebarWidth + 2, HeaderHeight + 8),
+            Size = UDim2.new(0, 1, 1, -HeaderHeight - FooterHeight - 16),
+            Parent = MainFrame,
+        })
+        New("UIGradient", {
+            Rotation = 90,
+            Transparency = NumberSequence.new({
+                NumberSequenceKeypoint.new(0, 1),
+                NumberSequenceKeypoint.new(0.5, 0.35),
+                NumberSequenceKeypoint.new(1, 1),
+            }),
+            Parent = DividerLine,
+        })
+
+        --// Faded horizontal header divider
+        local HeaderDivider = New("Frame", {
+            BackgroundColor3 = Color3.new(1, 1, 1),
+            BackgroundTransparency = 0.65,
+            Position = UDim2.fromOffset(16, HeaderHeight - 1),
+            Size = UDim2.new(1, -32, 0, 1),
+            Parent = MainFrame,
+        })
+        New("UIGradient", {
+            Transparency = NumberSequence.new({
+                NumberSequenceKeypoint.new(0, 1),
+                NumberSequenceKeypoint.new(0.5, 0.35),
+                NumberSequenceKeypoint.new(1, 1),
+            }),
+            Parent = HeaderDivider,
         })
 
         local BackgroundIcon = Library:GetCustomIcon(WindowInfo.BackgroundImage)
@@ -12087,11 +12158,84 @@ function Library:CreateWindow(WindowInfo)
         })
         Library:MakeDraggable(MainFrame, TopBar, false, true, WindowSnapConfig, Library.IsMobile)
 
+        --// macOS Traffic-Light Dots (hide / fold / bigger)
+        local IsFolded = false
+        local IsExpanded = false
+        local NormalWindowSize = WindowInfo.Size
+        local FoldParts = { DividerLine, HeaderDivider }
+
+        local DotsLegend = New("TextLabel", {
+            AnchorPoint = Vector2.new(1, 0),
+            BackgroundTransparency = 1,
+            FontFace = "FontMedium",
+            Position = UDim2.new(1, -16, 0, 6),
+            RichText = true,
+            Size = UDim2.fromOffset(220, 16),
+            Text = '<font color="#FF5F57">●</font> hide   <font color="#FEBC2E">●</font> fold   <font color="#28C840">●</font> bigger',
+            TextColor3 = "MutedFontColor",
+            TextSize = 11,
+            TextXAlignment = Enum.TextXAlignment.Right,
+            Parent = TopBar,
+        })
+        local _ = DotsLegend
+
+        local DotColors = {
+            Color3.fromRGB(255, 95, 87),
+            Color3.fromRGB(254, 188, 46),
+            Color3.fromRGB(40, 200, 64),
+        }
+        local DotButtons = {}
+        for di, dcol in ipairs(DotColors) do
+            local dot = New("TextButton", {
+                AutoButtonColor = false,
+                BackgroundColor3 = dcol,
+                Position = UDim2.fromOffset(16 + (di - 1) * 18, 10),
+                Size = UDim2.fromOffset(11, 11),
+                Text = "",
+                Parent = TopBar,
+            })
+            New("UICorner", {
+                CornerRadius = UDim.new(1, 0),
+                Parent = dot,
+            })
+            DotButtons[di] = dot
+        end
+
+        DotButtons[1].Activated:Connect(function()
+            Library:Toggle(false)
+        end)
+        DotButtons[2].Activated:Connect(function()
+            IsFolded = not IsFolded
+            for _, part in ipairs(FoldParts) do
+                if part and part.Parent then
+                    part.Visible = not IsFolded
+                end
+            end
+            local targetH = IsFolded and HeaderHeight or (IsExpanded and math.min(580, MaxY) or NormalWindowSize.Y.Offset)
+            TweenService:Create(MainFrame, TweenInfo.new(0.26, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+                Size = UDim2.fromOffset(MainFrame.Size.X.Offset, targetH),
+            }):Play()
+        end)
+        DotButtons[3].Activated:Connect(function()
+            IsExpanded = not IsExpanded
+            IsFolded = false
+            for _, part in ipairs(FoldParts) do
+                if part and part.Parent then
+                    part.Visible = true
+                end
+            end
+            local targetW = IsExpanded and math.min(820, MaxX) or NormalWindowSize.X.Offset
+            local targetH = IsExpanded and math.min(580, MaxY) or NormalWindowSize.Y.Offset
+            TweenService:Create(MainFrame, TweenInfo.new(0.28, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+                Size = UDim2.fromOffset(targetW, targetH),
+            }):Play()
+        end)
+
         --// Title \\--
         TitleHolder = New("Frame", {
             BackgroundTransparency = 1,
-            Position = UDim2.fromOffset(WindowPadding + 2, 0),
-            Size = UDim2.new(1, -WindowPadding * 2, 1, 0),
+            Position = UDim2.fromOffset(16, 28),
+            Size = UDim2.new(1, -32, 0, 28),
             Parent = TopBar,
         })
         New("UIListLayout", {
@@ -12128,7 +12272,7 @@ function Library:CreateWindow(WindowInfo)
             LayoutOrder = 1,
             Size = UDim2.fromOffset(0, 0),
             Text = WindowInfo.Title,
-            TextSize = 13,
+            TextSize = 16,
             TextTruncate = Enum.TextTruncate.AtEnd,
             TextXAlignment = Enum.TextXAlignment.Left,
             TextYAlignment = Enum.TextYAlignment.Center,
@@ -12162,12 +12306,12 @@ function Library:CreateWindow(WindowInfo)
         end
         RefreshWindowTitleSize()
 
-        --// Top Right Bar: [search] username [badge], right-aligned and sized to its content
+        --// Top Right Bar: [search] [badge] [minimize], right-aligned on the title row
         RightWrapper = New("Frame", {
-            AnchorPoint = Vector2.new(1, 0.5),
+            AnchorPoint = Vector2.new(1, 0),
             AutomaticSize = Enum.AutomaticSize.X,
             BackgroundTransparency = 1,
-            Position = UDim2.new(1, -WindowPadding, 0.5, 0),
+            Position = UDim2.new(1, -16, 0, 29),
             Size = UDim2.fromOffset(0, 26),
             Parent = TopBar,
         })
@@ -12336,39 +12480,123 @@ function Library:CreateWindow(WindowInfo)
             Library:ApplyLucideIcon(SearchIconImage, SearchIcon)
         end
 
-        --// Tabs \\--
+        --// Left Vertical MENU Sidebar \\--
         Tabs = New("ScrollingFrame", {
-            AutomaticCanvasSize = Enum.AutomaticSize.X,
+            AutomaticCanvasSize = Enum.AutomaticSize.Y,
             BackgroundTransparency = 1,
             CanvasSize = UDim2.fromScale(0, 0),
-            Position = UDim2.fromOffset(WindowPadding, HeaderHeight),
-            ScrollBarImageTransparency = 1,
-            ScrollBarThickness = 0,
-            ScrollingDirection = Enum.ScrollingDirection.X,
-            Size = UDim2.new(1, -WindowPadding * 2, 0, TabBarHeight),
+            Position = UDim2.fromOffset(0, HeaderHeight + 6),
+            ScrollBarImageColor3 = "OutlineColor",
+            ScrollBarImageTransparency = 0.4,
+            ScrollBarThickness = 2,
+            ScrollingDirection = Enum.ScrollingDirection.Y,
+            Size = UDim2.new(0, SidebarWidth, 1, -HeaderHeight - ProfileHeight - FooterHeight - 14),
             Parent = MainFrame,
         })
         New("UIListLayout", {
-            FillDirection = Enum.FillDirection.Horizontal,
-            Padding = UDim.new(0, math.max(TabButtonsStyle.Gap, 4)),
-            VerticalAlignment = Enum.VerticalAlignment.Center,
+            FillDirection = Enum.FillDirection.Vertical,
+            Padding = UDim.new(0, 2),
+            SortOrder = Enum.SortOrder.LayoutOrder,
             Parent = Tabs,
         })
         New("UIPadding", {
-            PaddingLeft = UDim.new(0, 1),
-            PaddingRight = UDim.new(0, 1),
+            PaddingLeft = UDim.new(0, 14),
+            PaddingRight = UDim.new(0, 8),
+            PaddingBottom = UDim.new(0, 6),
+            Parent = Tabs,
+        })
+        New("TextLabel", {
+            BackgroundTransparency = 1,
+            FontFace = "FontMedium",
+            LayoutOrder = -1000,
+            Size = UDim2.new(1, 0, 0, 22),
+            Text = "MENU",
+            TextColor3 = "MutedFontColor",
+            TextSize = 11,
+            TextXAlignment = Enum.TextXAlignment.Left,
             Parent = Tabs,
         })
 
-        --// Container \\--
+        --// Sidebar bottom divider + User Profile Card (Avatar + DisplayName + @Username)
+        local ProfileDivider = New("Frame", {
+            BackgroundColor3 = Color3.new(1, 1, 1),
+            BackgroundTransparency = 0.65,
+            Position = UDim2.new(0, 14, 1, -ProfileHeight - FooterHeight - 6),
+            Size = UDim2.fromOffset(SidebarWidth - 26, 1),
+            Parent = MainFrame,
+        })
+        New("UIGradient", {
+            Transparency = NumberSequence.new({
+                NumberSequenceKeypoint.new(0, 1),
+                NumberSequenceKeypoint.new(0.5, 0.35),
+                NumberSequenceKeypoint.new(1, 1),
+            }),
+            Parent = ProfileDivider,
+        })
+
+        local ProfileCard = New("Frame", {
+            BackgroundTransparency = 1,
+            Position = UDim2.new(0, 14, 1, -ProfileHeight - FooterHeight),
+            Size = UDim2.fromOffset(SidebarWidth - 18, ProfileHeight - 4),
+            Parent = MainFrame,
+        })
+        local AvatarImg = New("ImageLabel", {
+            BackgroundColor3 = Color3.new(1, 1, 1),
+            BackgroundTransparency = 0.9,
+            Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(LocalPlayer.UserId) .. "&w=48&h=48",
+            Position = UDim2.fromOffset(0, 7),
+            Size = UDim2.fromOffset(36, 36),
+            Parent = ProfileCard,
+        })
+        New("UICorner", {
+            CornerRadius = UDim.new(1, 0),
+            Parent = AvatarImg,
+        })
+        New("UIStroke", {
+            ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+            Color = Color3.new(1, 1, 1),
+            Thickness = 1,
+            Transparency = 0.45,
+            Parent = AvatarImg,
+        })
+        New("TextLabel", {
+            BackgroundTransparency = 1,
+            FontFace = "FontBold",
+            Position = UDim2.fromOffset(44, 8),
+            Size = UDim2.new(1, -46, 0, 18),
+            Text = LocalPlayer.DisplayName,
+            TextColor3 = "FontColor",
+            TextSize = 13,
+            TextTruncate = Enum.TextTruncate.AtEnd,
+            TextXAlignment = Enum.TextXAlignment.Left,
+            Parent = ProfileCard,
+        })
+        New("TextLabel", {
+            BackgroundTransparency = 1,
+            FontFace = "Font",
+            Position = UDim2.fromOffset(44, 26),
+            Size = UDim2.new(1, -46, 0, 14),
+            Text = "@" .. LocalPlayer.Name,
+            TextColor3 = "MutedFontColor",
+            TextSize = 10,
+            TextTruncate = Enum.TextTruncate.AtEnd,
+            TextXAlignment = Enum.TextXAlignment.Left,
+            Parent = ProfileCard,
+        })
+
+        --// Container (to the right of the left sidebar) \\--
         Container = New("Frame", {
             BackgroundTransparency = 1,
             ClipsDescendants = true,
             Name = "Container",
-            Position = UDim2.fromOffset(WindowPadding, ContentTop),
-            Size = UDim2.new(1, -WindowPadding * 2, 1, -ContentTop - FooterHeight),
+            Position = UDim2.fromOffset(SidebarWidth + 12, ContentTop),
+            Size = UDim2.new(1, -SidebarWidth - 22, 1, -ContentTop - FooterHeight - 2),
             Parent = MainFrame,
         })
+        table.insert(FoldParts, Tabs)
+        table.insert(FoldParts, ProfileDivider)
+        table.insert(FoldParts, ProfileCard)
+        table.insert(FoldParts, Container)
 
         --// Bottom Bar \\--
         local BottomBar = New("Frame", {
@@ -12539,11 +12767,11 @@ function Library:CreateWindow(WindowInfo)
         WindowInfo.BackgroundImage = Image
     end
 
-    --// Muted text left of the badge; nil hides it
+    --// Username is now displayed in the bottom-left sidebar profile card
     function Window:SetUsername(Username: string?)
         WindowInfo.Username = Username
         UsernameLabel.Text = Username or ""
-        UsernameLabel.Visible = typeof(Username) == "string" and Username ~= ""
+        UsernameLabel.Visible = false
     end
 
     --// Filled pill at the far right of the header (e.g. a tier or build name); nil hides it
@@ -12728,13 +12956,12 @@ function Library:CreateWindow(WindowInfo)
 
     function Window:HideTabInfo() end
 
-    --// Tab strip pill: icon + label, filled and outlined while active
+    --// Left sidebar tab row: accent pill bar on left + optional icon + label + right chevron
     local function CreateTabButton(Name, Icon, Order)
         local TabButton = New("TextButton", {
-            AutomaticSize = Enum.AutomaticSize.X,
             BackgroundColor3 = "MainColor",
             BackgroundTransparency = 1,
-            Size = UDim2.fromOffset(0, TabBarHeight - 4),
+            Size = UDim2.new(1, 0, 0, 32),
             Text = "",
             LayoutOrder = Order,
             Parent = Tabs,
@@ -12742,7 +12969,7 @@ function Library:CreateWindow(WindowInfo)
         table.insert(
             Library.Corners,
             New("UICorner", {
-                CornerRadius = UDim.new(0, WindowInfo.CornerRadius),
+                CornerRadius = UDim.new(0, 8),
                 Parent = TabButton,
             })
         )
@@ -12752,16 +12979,50 @@ function Library:CreateWindow(WindowInfo)
             Parent = TabButton,
         })
 
-        local ButtonPadding = New("UIPadding", {
-            PaddingLeft = UDim.new(0, 11),
-            PaddingRight = UDim.new(0, 12),
+        --// Active vertical accent bar on the left edge
+        local TabBar = New("Frame", {
+            AnchorPoint = Vector2.new(0, 0.5),
+            BackgroundColor3 = "AccentColor",
+            Position = UDim2.new(0, -10, 0.5, 0),
+            Size = UDim2.fromOffset(3, 0),
+            Visible = false,
             Parent = TabButton,
+        })
+        New("UICorner", {
+            CornerRadius = UDim.new(1, 0),
+            Parent = TabBar,
+        })
+
+        --// Active right chevron ("›")
+        local TabChevron = New("TextLabel", {
+            AnchorPoint = Vector2.new(1, 0.5),
+            BackgroundTransparency = 1,
+            FontFace = "FontBold",
+            Position = UDim2.new(1, -2, 0.5, -1),
+            Size = UDim2.fromOffset(14, 18),
+            Text = "›",
+            TextColor3 = "FontColor",
+            TextSize = 17,
+            Visible = false,
+            Parent = TabButton,
+        })
+
+        local ContentRow = New("Frame", {
+            BackgroundTransparency = 1,
+            Position = UDim2.fromOffset(6, 0),
+            Size = UDim2.new(1, -22, 1, 0),
+            Parent = TabButton,
+        })
+        local ButtonPadding = New("UIPadding", {
+            PaddingLeft = UDim.new(0, 2),
+            PaddingRight = UDim.new(0, 2),
+            Parent = ContentRow,
         })
         New("UIListLayout", {
             FillDirection = Enum.FillDirection.Horizontal,
             Padding = UDim.new(0, 7),
             VerticalAlignment = Enum.VerticalAlignment.Center,
-            Parent = TabButton,
+            Parent = ContentRow,
         })
 
         local TabIcon
@@ -12771,7 +13032,7 @@ function Library:CreateWindow(WindowInfo)
                 ImageTransparency = 0.5,
                 ScaleType = Enum.ScaleType.Fit,
                 Size = UDim2.fromOffset(14, 14),
-                Parent = TabButton,
+                Parent = ContentRow,
             })
             Library:ApplyLucideIcon(TabIcon, Icon)
         end
@@ -12784,18 +13045,22 @@ function Library:CreateWindow(WindowInfo)
             Size = UDim2.fromScale(0, 1),
             Text = Name,
             TextSize = 13,
-            TextTransparency = 0.5,
-            Parent = TabButton,
+            TextTransparency = 0.45,
+            TextTruncate = Enum.TextTruncate.AtEnd,
+            Parent = ContentRow,
         })
 
+        TabButton:SetAttribute("_HasSidebarAccent", true)
         table.insert(Library.TabButtons, {
             Button = TabButton,
             Label = TabLabel,
             Padding = ButtonPadding,
             Icon = TabIcon,
+            Bar = TabBar,
+            Chevron = TabChevron,
         })
 
-        return TabButton, TabLabel, TabIcon, TabStroke
+        return TabButton, TabLabel, TabIcon, TabStroke, TabBar, TabChevron
     end
 
     function Window:AddTab(...)
@@ -12828,6 +13093,8 @@ function Library:CreateWindow(WindowInfo)
         local TabLabel
         local TabIcon
         local TabStroke
+        local TabBar
+        local TabChevron
 
         local TabContainer
         local TabLeft
@@ -12835,7 +13102,7 @@ function Library:CreateWindow(WindowInfo)
 
         Icon = Library:GetCustomIcon(Icon)
         do
-            TabButton, TabLabel, TabIcon, TabStroke = CreateTabButton(Name, Icon, Order)
+            TabButton, TabLabel, TabIcon, TabStroke, TabBar, TabChevron = CreateTabButton(Name, Icon, Order)
 
             --// Tab Container \\--
             TabContainer = New("Frame", {
@@ -13556,20 +13823,27 @@ function Library:CreateWindow(WindowInfo)
             do
                 GroupboxHolder = New("Frame", {
                     BackgroundColor3 = "SurfaceColor",
+                    BackgroundTransparency = 0.28,
                     Size = UDim2.fromScale(1, 0),
                     Parent = BoxHolder,
                 })
                 table.insert(
                     Library.Corners,
                     New("UICorner", {
-                        CornerRadius = UDim.new(0, WindowInfo.CornerRadius),
+                        CornerRadius = UDim.new(0, math.max(WindowInfo.CornerRadius, 12)),
                         Parent = GroupboxHolder,
                     })
                 )
                 New("UIListLayout", {
                     Parent = GroupboxHolder,
                 })
-                Library:AddOutline(GroupboxHolder)
+                New("UIStroke", {
+                    ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+                    Color = Color3.new(1, 1, 1),
+                    Thickness = 1,
+                    Transparency = 0.84,
+                    Parent = GroupboxHolder,
+                })
 
                 GroupboxTop = New("Frame", {
                     AutomaticSize = Enum.AutomaticSize.Y,
@@ -14002,10 +14276,10 @@ function Library:CreateWindow(WindowInfo)
             end
 
             TweenService:Create(TabButton, Library.TweenInfo, {
-                BackgroundTransparency = 0,
+                BackgroundTransparency = 0.72,
             }):Play()
             TweenService:Create(TabStroke, Library.TweenInfo, {
-                Transparency = 0,
+                Transparency = 0.82,
             }):Play()
             TweenService:Create(TabLabel, Library.TweenInfo, {
                 TextTransparency = 0,
@@ -14013,6 +14287,20 @@ function Library:CreateWindow(WindowInfo)
             if TabIcon then
                 TweenService:Create(TabIcon, Library.TweenInfo, {
                     ImageTransparency = 0,
+                }):Play()
+            end
+            if TabBar then
+                TabBar.Visible = true
+                TabBar.Size = UDim2.fromOffset(3, 0)
+                TweenService:Create(TabBar, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+                    Size = UDim2.fromOffset(3, 20),
+                }):Play()
+            end
+            if TabChevron then
+                TabChevron.Visible = true
+                TabChevron.Position = UDim2.new(1, -8, 0.5, -1)
+                TweenService:Create(TabChevron, Library.TweenInfo, {
+                    Position = UDim2.new(1, -2, 0.5, -1),
                 }):Play()
             end
 
@@ -14036,15 +14324,20 @@ function Library:CreateWindow(WindowInfo)
                 Transparency = 1,
             }):Play()
 
-
             TweenService:Create(TabLabel, Library.TweenInfo, {
-                TextTransparency = 0.5,
+                TextTransparency = 0.45,
             }):Play()
 
             if TabIcon then
                 TweenService:Create(TabIcon, Library.TweenInfo, {
                     ImageTransparency = 0.5,
                 }):Play()
+            end
+            if TabBar then
+                TabBar.Visible = false
+            end
+            if TabChevron then
+                TabChevron.Visible = false
             end
 
             Library:PlayTabAnimation(Tab, false)
