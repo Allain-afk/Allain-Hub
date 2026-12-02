@@ -4,3 +4,6 @@ roblox.yml
 
 # Local game data scans (webhook dumps)
 scans/
+
+# Unobfuscated source scripts (keep local only; repo publishes games-obfuscated/)
+games/
