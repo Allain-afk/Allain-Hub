@@ -513,14 +513,21 @@ local function createButton(parent, text, size, pos, bg, fn)
 	local b = Instance.new("TextButton")
 	b.Size = size
 	b.Position = pos or UDim2.new()
-	b.BackgroundColor3 = bg or schemeColor("BackgroundColor", Color3.fromRGB(30, 30, 38))
+	b.BackgroundColor3 = bg or schemeColor("MainColor", Color3.fromRGB(32, 31, 40))
+	b.BackgroundTransparency = bg and 0.18 or 0.36
 	b.BorderSizePixel = 0
 	b.Text = text
 	b.FontFace = schemeFont()
 	b.TextSize = 11
 	b.TextColor3 = schemeColor("FontColor", Color3.new(1, 1, 1))
 	b.Parent = parent
-	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 4)
+	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+	local rim = Instance.new("UIStroke")
+	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	rim.Color = Color3.new(1, 1, 1)
+	rim.Thickness = 1
+	rim.Transparency = 0.82
+	rim.Parent = b
 	if fn then
 		b.MouseButton1Click:Connect(fn)
 	end
@@ -530,13 +537,13 @@ end
 local function makeRowButton(parent, h)
 	local row = Instance.new("TextButton")
 	row.Size = UDim2.new(1, -4, 0, h)
-	row.BackgroundColor3 = schemeColor("BackgroundColor", Color3.fromRGB(26, 26, 32))
-	row.BackgroundTransparency = 0.35
+	row.BackgroundColor3 = schemeColor("MainColor", Color3.fromRGB(28, 27, 36))
+	row.BackgroundTransparency = 0.48
 	row.BorderSizePixel = 0
 	row.AutoButtonColor = false
 	row.Text = ""
 	row.Parent = parent
-	Instance.new("UICorner", row).CornerRadius = UDim.new(0, 4)
+	Instance.new("UICorner", row).CornerRadius = UDim.new(0, 6)
 	return row
 end
 
@@ -1586,56 +1593,144 @@ local function buildWindow()
 	state.gui = gui
 
 	local isMob = Explorer.Library and Explorer.Library.IsMobile
-	local w = isMob and 600 or 800
-	local h = isMob and 360 or 490
+	local w = isMob and 600 or 820
+	local h = isMob and 370 or 510
+	local headerH = 56
+	state.normalWidth = w
 	state.normalHeight = h
+	state.expanded = false
 
 	local win = Instance.new("Frame")
 	win.Size = UDim2.fromOffset(w, h)
 	win.Position = UDim2.new(0.5, -math.floor(w / 2), 0.5, -math.floor(h / 2))
-	win.BackgroundColor3 = schemeColor("MainColor", Color3.fromRGB(20, 20, 24))
+	win.BackgroundColor3 = schemeColor("BackgroundColor", Color3.fromRGB(18, 17, 22))
+	win.BackgroundTransparency = 0.22
 	win.BorderSizePixel = 0
 	win.ClipsDescendants = true
+	win.ZIndex = 2
 	win.Parent = gui
 	state.window = win
-	Instance.new("UICorner", win).CornerRadius = UDim.new(0, 8)
+	Instance.new("UICorner", win).CornerRadius = UDim.new(0, 12)
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = schemeColor("OutlineColor", Color3.fromRGB(52, 54, 64))
-	stroke.Thickness = 1.2
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Color = Color3.new(1, 1, 1)
+	stroke.Thickness = 1
+	stroke.Transparency = 0.72
 	stroke.Parent = win
+	local winGrad = Instance.new("UIGradient")
+	winGrad.Rotation = 90
+	winGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+		ColorSequenceKeypoint.new(0.45, Color3.fromRGB(220, 220, 232)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(185, 185, 200)),
+	})
+	winGrad.Parent = win
 
-	-- Top titlebar
+	-- Soft ambient drop shadow behind frosted window
+	local shadow = Instance.new("ImageLabel")
+	shadow.BackgroundTransparency = 1
+	shadow.Image = "rbxassetid://6015897843"
+	shadow.ImageColor3 = Color3.new(0, 0, 0)
+	shadow.ImageTransparency = 0.78
+	shadow.ScaleType = Enum.ScaleType.Slice
+	shadow.SliceCenter = Rect.new(49, 49, 450, 450)
+	shadow.ZIndex = 1
+	shadow.Parent = gui
+	local function syncShadow()
+		shadow.Visible = win.Visible
+		shadow.Position = UDim2.fromOffset(win.AbsolutePosition.X - 22, win.AbsolutePosition.Y - 14)
+		shadow.Size = UDim2.fromOffset(win.AbsoluteSize.X + 44, win.AbsoluteSize.Y + 44)
+	end
+	for _, prop in ipairs({ "AbsolutePosition", "AbsoluteSize", "Visible" }) do
+		addConn(win:GetPropertyChangedSignal(prop):Connect(syncShadow))
+	end
+	task.defer(syncShadow)
+
+	-- macOS Glass Top Titlebar
 	local top = Instance.new("Frame")
-	top.Size = UDim2.new(1, 0, 0, 34)
-	top.BackgroundColor3 = schemeColor("BackgroundColor", Color3.fromRGB(16, 16, 20))
+	top.Size = UDim2.new(1, 0, 0, headerH)
+	top.BackgroundTransparency = 1
 	top.BorderSizePixel = 0
 	top.Parent = win
 
+	local headerDiv = Instance.new("Frame")
+	headerDiv.Size = UDim2.new(1, -32, 0, 1)
+	headerDiv.Position = UDim2.fromOffset(16, headerH - 1)
+	headerDiv.BackgroundColor3 = Color3.new(1, 1, 1)
+	headerDiv.BackgroundTransparency = 0.65
+	headerDiv.BorderSizePixel = 0
+	headerDiv.Parent = win
+	local hDivGrad = Instance.new("UIGradient")
+	hDivGrad.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.5, 0.35),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	hDivGrad.Parent = headerDiv
+
+	-- macOS traffic-light dots (hide / fold / bigger)
+	local dotLegend = Instance.new("TextLabel")
+	dotLegend.AnchorPoint = Vector2.new(1, 0)
+	dotLegend.Position = UDim2.new(1, -16, 0, 6)
+	dotLegend.Size = UDim2.fromOffset(210, 14)
+	dotLegend.BackgroundTransparency = 1
+	dotLegend.RichText = true
+	dotLegend.Text = '<font color="#FF5F57">●</font> hide   <font color="#FEBC2E">●</font> fold   <font color="#28C840">●</font> bigger'
+	dotLegend.FontFace = schemeFont()
+	dotLegend.TextSize = 10
+	dotLegend.TextColor3 = Color3.fromRGB(165, 165, 180)
+	dotLegend.TextXAlignment = Enum.TextXAlignment.Right
+	dotLegend.Parent = top
+
+	local dotCols = { Color3.fromRGB(255, 95, 87), Color3.fromRGB(254, 188, 46), Color3.fromRGB(40, 200, 64) }
+	local dots = {}
+	for di, dcol in ipairs(dotCols) do
+		local d = Instance.new("TextButton")
+		d.AutoButtonColor = false
+		d.BackgroundColor3 = dcol
+		d.BorderSizePixel = 0
+		d.Position = UDim2.fromOffset(16 + (di - 1) * 18, 10)
+		d.Size = UDim2.fromOffset(11, 11)
+		d.Text = ""
+		d.Parent = top
+		Instance.new("UICorner", d).CornerRadius = UDim.new(1, 0)
+		dots[di] = d
+	end
+
 	local titleLbl = Instance.new("TextLabel")
-	titleLbl.Size = UDim2.new(1, -300, 1, 0)
-	titleLbl.Position = UDim2.fromOffset(12, 0)
+	titleLbl.Size = UDim2.new(1, -240, 0, 24)
+	titleLbl.Position = UDim2.fromOffset(16, 26)
 	titleLbl.BackgroundTransparency = 1
-	titleLbl.Text = "Allain Explorer"
-	titleLbl.FontFace = schemeFont()
-	titleLbl.TextSize = 14
-	titleLbl.TextColor3 = schemeColor("AccentColor", Color3.fromRGB(110, 175, 255))
+	titleLbl.Text = "Allain — Explorer"
+	titleLbl.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Bold)
+	titleLbl.TextSize = 16
+	titleLbl.TextColor3 = schemeColor("FontColor", Color3.fromRGB(242, 240, 246))
 	titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 	titleLbl.Parent = top
 
-	state.ui.pickBtn = createButton(top, "Pick 3D", UDim2.fromOffset(58, 24), UDim2.new(1, -258, 0, 5), nil, function()
+	state.ui.pickBtn = createButton(top, "Pick 3D", UDim2.fromOffset(62, 24), UDim2.new(1, -206, 0, 26), nil, function()
 		setPick3D(not state.pick3D)
 	end)
-	createButton(top, "Refresh", UDim2.fromOffset(58, 24), UDim2.new(1, -196, 0, 5), nil, function()
+	createButton(top, "Refresh", UDim2.fromOffset(62, 24), UDim2.new(1, -140, 0, 26), nil, function()
 		refreshTree()
 		refreshInspector()
 	end)
-	createButton(top, "Clear HL", UDim2.fromOffset(58, 24), UDim2.new(1, -134, 0, 5), nil, Explorer.ClearHighlight)
-	createButton(top, "-", UDim2.fromOffset(26, 24), UDim2.new(1, -72, 0, 5), nil, function()
-		state.minimized = not state.minimized
-		win.Size = UDim2.fromOffset(win.Size.X.Offset, state.minimized and 34 or state.normalHeight)
-	end)
-	createButton(top, "X", UDim2.fromOffset(26, 24), UDim2.new(1, -42, 0, 5), Color3.fromRGB(145, 48, 52), function()
+	createButton(top, "Clear HL", UDim2.fromOffset(62, 24), UDim2.new(1, -74, 0, 26), nil, Explorer.ClearHighlight)
+
+	dots[1].MouseButton1Click:Connect(function()
 		Explorer.Close()
+	end)
+	dots[2].MouseButton1Click:Connect(function()
+		state.minimized = not state.minimized
+		local targetH = state.minimized and headerH or (state.expanded and 590 or state.normalHeight)
+		win.Size = UDim2.fromOffset(win.Size.X.Offset, targetH)
+	end)
+	dots[3].MouseButton1Click:Connect(function()
+		state.expanded = not state.expanded
+		state.minimized = false
+		local targetW = state.expanded and 960 or state.normalWidth
+		local targetH = state.expanded and 590 or state.normalHeight
+		win.Size = UDim2.fromOffset(targetW, targetH)
 	end)
 
 	-- Dragging
@@ -1661,26 +1756,33 @@ local function buildWindow()
 
 	-- Toolbar: Search + Root Chips
 	local toolbar = Instance.new("Frame")
-	toolbar.Size = UDim2.new(1, -16, 0, 32)
-	toolbar.Position = UDim2.fromOffset(8, 38)
+	toolbar.Size = UDim2.new(1, -24, 0, 32)
+	toolbar.Position = UDim2.fromOffset(12, headerH + 6)
 	toolbar.BackgroundTransparency = 1
 	toolbar.Parent = win
 
 	local searchBox = Instance.new("TextBox")
 	searchBox.Size = UDim2.new(0.42, -6, 1, -4)
 	searchBox.Position = UDim2.fromOffset(0, 2)
-	searchBox.BackgroundColor3 = schemeColor("BackgroundColor", Color3.fromRGB(26, 26, 32))
+	searchBox.BackgroundColor3 = schemeColor("MainColor", Color3.fromRGB(28, 27, 34))
+	searchBox.BackgroundTransparency = 0.35
 	searchBox.BorderSizePixel = 0
 	searchBox.Text = ""
 	searchBox.PlaceholderText = "Search name, class:, attr:, tag:..."
 	searchBox.FontFace = schemeFont()
 	searchBox.TextSize = 11
 	searchBox.TextColor3 = schemeColor("FontColor", Color3.new(1, 1, 1))
-	searchBox.PlaceholderColor3 = Color3.fromRGB(130, 136, 150)
+	searchBox.PlaceholderColor3 = Color3.fromRGB(145, 145, 165)
 	searchBox.TextXAlignment = Enum.TextXAlignment.Left
 	searchBox.ClearTextOnFocus = false
 	searchBox.Parent = toolbar
-	Instance.new("UICorner", searchBox).CornerRadius = UDim.new(0, 4)
+	Instance.new("UICorner", searchBox).CornerRadius = UDim.new(0, 8)
+	local sbPad = Instance.new("UIPadding", searchBox)
+	sbPad.PaddingLeft, sbPad.PaddingRight = UDim.new(0, 8), UDim.new(0, 8)
+	local sbRim = Instance.new("UIStroke", searchBox)
+	sbRim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	sbRim.Color = Color3.new(1, 1, 1)
+	sbRim.Transparency = 0.84
 	searchBox.FocusLost:Connect(function(enterPressed)
 		if enterPressed or searchBox.Text == "" then
 			runSearch(searchBox.Text)
@@ -1722,34 +1824,44 @@ local function buildWindow()
 
 	-- Split body: left tree (45%) + right inspector (55%)
 	local body = Instance.new("Frame")
-	body.Size = UDim2.new(1, -16, 1, -82)
-	body.Position = UDim2.fromOffset(8, 74)
+	body.Size = UDim2.new(1, -24, 1, -headerH - 52)
+	body.Position = UDim2.fromOffset(12, headerH + 42)
 	body.BackgroundTransparency = 1
 	body.Parent = win
 
 	local treeScroll = Instance.new("ScrollingFrame")
 	treeScroll.Size = UDim2.new(0.45, -6, 1, 0)
-	treeScroll.BackgroundColor3 = schemeColor("BackgroundColor", Color3.fromRGB(16, 16, 20))
+	treeScroll.BackgroundColor3 = schemeColor("MainColor", Color3.fromRGB(24, 23, 30))
+	treeScroll.BackgroundTransparency = 0.34
 	treeScroll.BorderSizePixel = 0
-	treeScroll.ScrollBarThickness = 5
+	treeScroll.ScrollBarThickness = 3
 	treeScroll.CanvasSize = UDim2.fromOffset(0, 0)
 	treeScroll.Parent = body
-	Instance.new("UICorner", treeScroll).CornerRadius = UDim.new(0, 6)
+	Instance.new("UICorner", treeScroll).CornerRadius = UDim.new(0, 10)
+	local tRim = Instance.new("UIStroke", treeScroll)
+	tRim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	tRim.Color = Color3.new(1, 1, 1)
+	tRim.Transparency = 0.85
 	local tLayout = Instance.new("UIListLayout")
 	tLayout.Padding = UDim.new(0, 2)
 	tLayout.Parent = treeScroll
 	local tPad = Instance.new("UIPadding")
-	tPad.PaddingTop, tPad.PaddingLeft, tPad.PaddingRight = UDim.new(0, 4), UDim.new(0, 4), UDim.new(0, 4)
+	tPad.PaddingTop, tPad.PaddingLeft, tPad.PaddingRight = UDim.new(0, 6), UDim.new(0, 6), UDim.new(0, 6)
 	tPad.Parent = treeScroll
 	state.ui.treeScroll = treeScroll
 
 	local rightPane = Instance.new("Frame")
 	rightPane.Size = UDim2.new(0.55, 0, 1, 0)
 	rightPane.Position = UDim2.new(0.45, 0, 0, 0)
-	rightPane.BackgroundColor3 = schemeColor("BackgroundColor", Color3.fromRGB(16, 16, 20))
+	rightPane.BackgroundColor3 = schemeColor("MainColor", Color3.fromRGB(24, 23, 30))
+	rightPane.BackgroundTransparency = 0.34
 	rightPane.BorderSizePixel = 0
 	rightPane.Parent = body
-	Instance.new("UICorner", rightPane).CornerRadius = UDim.new(0, 6)
+	Instance.new("UICorner", rightPane).CornerRadius = UDim.new(0, 10)
+	local rRim = Instance.new("UIStroke", rightPane)
+	rRim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	rRim.Color = Color3.new(1, 1, 1)
+	rRim.Transparency = 0.85
 
 	local selTitle = Instance.new("TextLabel")
 	selTitle.Size = UDim2.new(1, -14, 0, 20)
