@@ -65,6 +65,13 @@ local GAMES = {
 		placeIds = { 13621938427 },
 		nameMatches = { "untitled boxing game" },
 	},
+	{
+		name = "Mechanic Legends",
+		file = "games-obfuscated/mechanic-legends.obfuscated.lua",
+		gameIds = { 9979684281 },
+		placeIds = { 82854191372599 },
+		nameMatches = { "mechanic legends" },
+	},
 }
 
 if not game:IsLoaded() then
