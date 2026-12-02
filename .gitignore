@@ -7,3 +7,4 @@ scans/
 
 # Unobfuscated source scripts (keep local only; repo publishes games-obfuscated/)
 games/
+dev/
