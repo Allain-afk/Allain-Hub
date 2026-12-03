@@ -7773,6 +7773,19 @@ do
             Toggles[Idx] = nil
         end
 
+        if Idx == "ShowFloatingBar" and not Toggles.HideUsername then
+            Groupbox:AddCheckbox("HideUsername", {
+                Text = "Hide Username (Screenshot Mode)",
+                Default = Library._HideUsername == true,
+                Tooltip = "Replaces your DisplayName and @Username with asterisks globally (you can also click your profile card)",
+                Callback = function(Value)
+                    if Library.SetUsernameHidden then
+                        Library:SetUsernameHidden(Value)
+                    end
+                end,
+            })
+        end
+
         return Toggle
     end
 
@@ -12517,72 +12530,176 @@ function Library:CreateWindow(WindowInfo)
             Parent = Tabs,
         })
 
-        --// Sidebar bottom divider + User Profile Card (Avatar + DisplayName + @Username)
-        local ProfileDivider = New("Frame", {
-            BackgroundColor3 = Color3.new(1, 1, 1),
-            BackgroundTransparency = 0.65,
-            Position = UDim2.new(0, 14, 1, -ProfileHeight - FooterHeight - 6),
-            Size = UDim2.fromOffset(SidebarWidth - 26, 1),
-            Parent = MainFrame,
-        })
-        New("UIGradient", {
-            Transparency = NumberSequence.new({
-                NumberSequenceKeypoint.new(0, 1),
-                NumberSequenceKeypoint.new(0.5, 0.35),
-                NumberSequenceKeypoint.new(1, 1),
-            }),
-            Parent = ProfileDivider,
-        })
+        do
+            --// Sidebar bottom divider + User Profile Card (Avatar + DisplayName + @Username)
+            local ProfileDivider = New("Frame", {
+                BackgroundColor3 = Color3.new(1, 1, 1),
+                BackgroundTransparency = 0.65,
+                Position = UDim2.new(0, 14, 1, -ProfileHeight - FooterHeight - 6),
+                Size = UDim2.fromOffset(SidebarWidth - 26, 1),
+                Parent = MainFrame,
+            })
+            New("UIGradient", {
+                Transparency = NumberSequence.new({
+                    NumberSequenceKeypoint.new(0, 1),
+                    NumberSequenceKeypoint.new(0.5, 0.35),
+                    NumberSequenceKeypoint.new(1, 1),
+                }),
+                Parent = ProfileDivider,
+            })
 
-        local ProfileCard = New("Frame", {
-            BackgroundTransparency = 1,
-            Position = UDim2.new(0, 14, 1, -ProfileHeight - FooterHeight),
-            Size = UDim2.fromOffset(SidebarWidth - 18, ProfileHeight - 4),
-            Parent = MainFrame,
-        })
-        local AvatarImg = New("ImageLabel", {
-            BackgroundColor3 = Color3.new(1, 1, 1),
-            BackgroundTransparency = 0.9,
-            Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(LocalPlayer.UserId) .. "&w=48&h=48",
-            Position = UDim2.fromOffset(0, 7),
-            Size = UDim2.fromOffset(36, 36),
-            Parent = ProfileCard,
-        })
-        New("UICorner", {
-            CornerRadius = UDim.new(1, 0),
-            Parent = AvatarImg,
-        })
-        New("UIStroke", {
-            ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-            Color = Color3.new(1, 1, 1),
-            Thickness = 1,
-            Transparency = 0.45,
-            Parent = AvatarImg,
-        })
-        New("TextLabel", {
-            BackgroundTransparency = 1,
-            FontFace = "FontBold",
-            Position = UDim2.fromOffset(44, 8),
-            Size = UDim2.new(1, -46, 0, 18),
-            Text = LocalPlayer.DisplayName,
-            TextColor3 = "FontColor",
-            TextSize = 13,
-            TextTruncate = Enum.TextTruncate.AtEnd,
-            TextXAlignment = Enum.TextXAlignment.Left,
-            Parent = ProfileCard,
-        })
-        New("TextLabel", {
-            BackgroundTransparency = 1,
-            FontFace = "Font",
-            Position = UDim2.fromOffset(44, 26),
-            Size = UDim2.new(1, -46, 0, 14),
-            Text = "@" .. LocalPlayer.Name,
-            TextColor3 = "MutedFontColor",
-            TextSize = 10,
-            TextTruncate = Enum.TextTruncate.AtEnd,
-            TextXAlignment = Enum.TextXAlignment.Left,
-            Parent = ProfileCard,
-        })
+            local ProfileCard = New("Frame", {
+                BackgroundTransparency = 1,
+                Position = UDim2.new(0, 14, 1, -ProfileHeight - FooterHeight),
+                Size = UDim2.fromOffset(SidebarWidth - 18, ProfileHeight - 4),
+                Parent = MainFrame,
+            })
+            local AvatarImg = New("ImageLabel", {
+                BackgroundColor3 = Color3.new(1, 1, 1),
+                BackgroundTransparency = 0.9,
+                Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(LocalPlayer.UserId) .. "&w=48&h=48",
+                Position = UDim2.fromOffset(0, 7),
+                Size = UDim2.fromOffset(36, 36),
+                Parent = ProfileCard,
+            })
+            New("UICorner", {
+                CornerRadius = UDim.new(1, 0),
+                Parent = AvatarImg,
+            })
+            New("UIStroke", {
+                ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+                Color = Color3.new(1, 1, 1),
+                Thickness = 1,
+                Transparency = 0.45,
+                Parent = AvatarImg,
+            })
+            local ProfileDisplayLabel = New("TextLabel", {
+                BackgroundTransparency = 1,
+                FontFace = "FontBold",
+                Position = UDim2.fromOffset(44, 8),
+                Size = UDim2.new(1, -46, 0, 18),
+                Text = LocalPlayer.DisplayName,
+                TextColor3 = "FontColor",
+                TextSize = 13,
+                TextTruncate = Enum.TextTruncate.AtEnd,
+                TextXAlignment = Enum.TextXAlignment.Left,
+                Parent = ProfileCard,
+            })
+            local ProfileHandleLabel = New("TextLabel", {
+                BackgroundTransparency = 1,
+                FontFace = "Font",
+                Position = UDim2.fromOffset(44, 26),
+                Size = UDim2.new(1, -46, 0, 14),
+                Text = "@" .. LocalPlayer.Name,
+                TextColor3 = "MutedFontColor",
+                TextSize = 10,
+                TextTruncate = Enum.TextTruncate.AtEnd,
+                TextXAlignment = Enum.TextXAlignment.Left,
+                Parent = ProfileCard,
+            })
+            local ProfileMaskButton = New("TextButton", {
+                BackgroundTransparency = 1,
+                Text = "",
+                AutoButtonColor = false,
+                Size = UDim2.fromScale(1, 1),
+                ZIndex = 3,
+                Parent = ProfileCard,
+            })
+
+            local PrivacyFile = "AllainAutomation/ui-privacy.txt"
+            local UpdatingUsernameMask = false
+
+            local function ReadHideUsernamePref(): boolean
+                if typeof(isfile) == "function" and typeof(readfile) == "function" then
+                    local ok, exists = pcall(isfile, PrivacyFile)
+                    if ok and exists then
+                        local okRead, content = pcall(readfile, PrivacyFile)
+                        if okRead and type(content) == "string" then
+                            local trimmed = content:match("^%s*(.-)%s*$")
+                            if trimmed == "1" or trimmed == "true" then
+                                return true
+                            elseif trimmed == "0" or trimmed == "false" then
+                                return false
+                            end
+                        end
+                    end
+                end
+                local env = (typeof(getgenv) == "function" and getgenv()) or shared
+                return env and env.__AllainHideUsername == true or false
+            end
+
+            local function WriteHideUsernamePref(Hidden: boolean)
+                local env = (typeof(getgenv) == "function" and getgenv()) or shared
+                if env then
+                    env.__AllainHideUsername = Hidden == true
+                end
+                if typeof(writefile) == "function" then
+                    pcall(function()
+                        if typeof(isfolder) == "function" and typeof(makefolder) == "function" and not isfolder("AllainAutomation") then
+                            makefolder("AllainAutomation")
+                        end
+                        writefile(PrivacyFile, Hidden and "1" or "0")
+                    end)
+                end
+            end
+
+            local function MaskWithAsterisks(Text: string, MinLen: number, MaxLen: number): string
+                return string.rep("*", math.clamp(#tostring(Text or ""), MinLen, MaxLen))
+            end
+
+            local function ApplyProfileMask(Hidden: boolean)
+                local ShouldHide = Hidden == true
+                WindowInfo.HideUsername = ShouldHide
+                Library._HideUsername = ShouldHide
+
+                if ShouldHide then
+                    ProfileDisplayLabel.Text = MaskWithAsterisks(LocalPlayer.DisplayName, 4, 12)
+                    ProfileHandleLabel.Text = "@" .. MaskWithAsterisks(LocalPlayer.Name, 5, 14)
+                    UsernameLabel.Text = MaskWithAsterisks(tostring(WindowInfo.Username or LocalPlayer.Name), 5, 14)
+                else
+                    ProfileDisplayLabel.Text = LocalPlayer.DisplayName
+                    ProfileHandleLabel.Text = "@" .. LocalPlayer.Name
+                    UsernameLabel.Text = tostring(WindowInfo.Username or "")
+                end
+
+                local HideToggle = Toggles.HideUsername
+                if HideToggle and HideToggle.Value ~= ShouldHide and not UpdatingUsernameMask then
+                    UpdatingUsernameMask = true
+                    pcall(HideToggle.SetValue, HideToggle, ShouldHide)
+                    UpdatingUsernameMask = false
+                end
+            end
+
+            function Window:SetUsernameHidden(Hidden: boolean)
+                local ShouldHide = Hidden == true
+                if UpdatingUsernameMask then
+                    ApplyProfileMask(ShouldHide)
+                    WriteHideUsernamePref(ShouldHide)
+                    return
+                end
+                UpdatingUsernameMask = true
+                ApplyProfileMask(ShouldHide)
+                WriteHideUsernamePref(ShouldHide)
+                UpdatingUsernameMask = false
+            end
+
+            function Library:SetUsernameHidden(Hidden: boolean)
+                Window:SetUsernameHidden(Hidden)
+            end
+
+            function Library:IsUsernameHidden(): boolean
+                return Library._HideUsername == true
+            end
+
+            ApplyProfileMask(ReadHideUsernamePref())
+
+            Library:GiveSignal(ProfileMaskButton.MouseButton1Click:Connect(function()
+                Window:SetUsernameHidden(not (WindowInfo.HideUsername == true))
+            end))
+
+            table.insert(FoldParts, ProfileDivider)
+            table.insert(FoldParts, ProfileCard)
+        end
 
         --// Container (to the right of the left sidebar) \\--
         Container = New("Frame", {
@@ -12594,8 +12711,6 @@ function Library:CreateWindow(WindowInfo)
             Parent = MainFrame,
         })
         table.insert(FoldParts, Tabs)
-        table.insert(FoldParts, ProfileDivider)
-        table.insert(FoldParts, ProfileCard)
         table.insert(FoldParts, Container)
 
         --// Bottom Bar \\--
@@ -12770,7 +12885,11 @@ function Library:CreateWindow(WindowInfo)
     --// Username is now displayed in the bottom-left sidebar profile card
     function Window:SetUsername(Username: string?)
         WindowInfo.Username = Username
-        UsernameLabel.Text = Username or ""
+        if WindowInfo.HideUsername == true then
+            UsernameLabel.Text = string.rep("*", math.clamp(#tostring(Username or LocalPlayer.Name), 5, 14))
+        else
+            UsernameLabel.Text = Username or ""
+        end
         UsernameLabel.Visible = false
     end
 

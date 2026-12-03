@@ -1082,9 +1082,23 @@ function SaveManager:BuildConfigSection(Tab: any, IconName: string)
         end
     end)
 
+    --// Fallback Privacy Toggle if a script omitted ShowFloatingBar in its Settings tab
+    if Library.Toggles and not Library.Toggles.HideUsername then
+        ConfigurationBox:AddCheckbox("HideUsername", {
+            Text = "Hide Username (Screenshot Mode)",
+            Default = (Library.IsUsernameHidden and Library:IsUsernameHidden()) or false,
+            Tooltip = "Replaces your DisplayName and @Username with asterisks globally (you can also click your profile card)",
+            Callback = function(Value)
+                if Library.SetUsernameHidden then
+                    Library:SetUsernameHidden(Value)
+                end
+            end,
+        })
+    end
+
     --// Refresh
     RefreshAutoloadConfigLabel()
-    SaveManager:SetIgnoreIndexes({ "SaveManager_ConfigList", "SaveManager_ConfigName", "SaveManager_JSON" })
+    SaveManager:SetIgnoreIndexes({ "SaveManager_ConfigList", "SaveManager_ConfigName", "SaveManager_JSON", "HideUsername" })
 
     return ConfigurationBox
 end
