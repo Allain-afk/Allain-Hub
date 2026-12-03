@@ -8,7 +8,7 @@ Keyless automation scripts for Roblox. One loadstring works for every supported 
 | Steal a Balut | v0.2 (beta) |
 | Run a Sari-Sari Store | v0.2 (beta) |
 | Karinderya | v0.1 |
-| Ride a Pet | v1.0 |
+| Ride a Pet | v1.0.2 |
 | Bloxstrike | v0.1 |
 | Driving Empire | v0.3.6 |
 
@@ -194,7 +194,7 @@ Script by Allain. The UI is built on the Obsidian / Alexandria UI library by dei
 
 ### Features
 
-- **Egg Automation (`v1.0`)**:
+- **Egg Automation (`v1.0.2`)**:
   - **Auto Collect Eggs**: flies map-wide to active eggs filtered by minimum rarity, specific target eggs, and priority (`Highest Rarity`, `Highest Luck`, `Nearest`, `Farthest`), tracks `BreakAt` carry deadlines, automatically relays >250-stud carries near your plot perimeter to reset the carry timer, and includes **Quick Queue Egg** controls (**Refresh Active Eggs**, **Queue Selected Egg**, **Clear Queue**) plus **Deliver Basket Now** and **Teleport To Plot** actions.
   - **Auto Plant & Hatch**: plants highest-luck `Egg` tools onto open plot spots (with minimum rarity filter) and hatches `Ready` eggs on your plot automatically.
 - **Auto Pets & Progression**:
