@@ -72,6 +72,13 @@ local GAMES = {
 		placeIds = { 82854191372599 },
 		nameMatches = { "mechanic legends" },
 	},
+	{
+		name = "Build A Boat For Treasure",
+		file = "games-obfuscated/build-a-boat-for-treasure-obf.lua",
+		gameIds = { 210851291 },
+		placeIds = { 537413528 },
+		nameMatches = { "build a boat for treasure" },
+	},
 }
 
 if not game:IsLoaded() then
