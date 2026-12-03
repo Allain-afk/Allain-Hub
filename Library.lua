@@ -12670,7 +12670,7 @@ function Library:CreateWindow(WindowInfo)
                 end
             end
 
-            function Window:SetUsernameHidden(Hidden: boolean)
+            function Library:SetUsernameHidden(Hidden: boolean)
                 local ShouldHide = Hidden == true
                 if UpdatingUsernameMask then
                     ApplyProfileMask(ShouldHide)
@@ -12683,10 +12683,6 @@ function Library:CreateWindow(WindowInfo)
                 UpdatingUsernameMask = false
             end
 
-            function Library:SetUsernameHidden(Hidden: boolean)
-                Window:SetUsernameHidden(Hidden)
-            end
-
             function Library:IsUsernameHidden(): boolean
                 return Library._HideUsername == true
             end
@@ -12694,7 +12690,7 @@ function Library:CreateWindow(WindowInfo)
             ApplyProfileMask(ReadHideUsernamePref())
 
             Library:GiveSignal(ProfileMaskButton.MouseButton1Click:Connect(function()
-                Window:SetUsernameHidden(not (WindowInfo.HideUsername == true))
+                Library:SetUsernameHidden(not (WindowInfo.HideUsername == true))
             end))
 
             table.insert(FoldParts, ProfileDivider)
@@ -12891,6 +12887,10 @@ function Library:CreateWindow(WindowInfo)
             UsernameLabel.Text = Username or ""
         end
         UsernameLabel.Visible = false
+    end
+
+    function Window:SetUsernameHidden(Hidden: boolean)
+        Library:SetUsernameHidden(Hidden)
     end
 
     --// Filled pill at the far right of the header (e.g. a tier or build name); nil hides it
