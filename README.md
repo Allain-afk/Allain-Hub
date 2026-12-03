@@ -8,7 +8,7 @@ Keyless automation scripts for Roblox. One loadstring works for every supported 
 | Steal a Balut | v0.2 (beta) |
 | Run a Sari-Sari Store | v0.2 (beta) |
 | Karinderya | v0.1 |
-| Ride a Pet | v0.1 (beta) |
+| Ride a Pet | v1.0 |
 | Bloxstrike | v0.1 |
 | Driving Empire | v0.3.6 |
 
@@ -192,13 +192,17 @@ Script by Allain. The UI is built on the Obsidian / Alexandria UI library by dei
 
 ## Ride a Pet
 
-Beta. Early version while the game is being mapped out.
-
 ### Features
 
-- **Egg ESP**: shows every wild egg on the map through walls, even ones too far away to have loaded, with rarity colors, mutation, weight and distance. Filter by rarity, egg name or mutated only; the nearest 30 loaded eggs are highlighted. Max distance up to 20,000 studs.
-- **Anti-AFK**: prevents the 20-minute idle kick.
-- **Data Scan**: sends the game's structure to your Discord webhook for new features.
+- **Egg Automation (`v1.0`)**:
+  - **Auto Collect Eggs**: flies map-wide to active eggs filtered by minimum rarity, specific target eggs, and priority (`Highest Rarity`, `Highest Luck`, `Nearest`, `Farthest`), tracks `BreakAt` carry deadlines, automatically relays >250-stud carries near your plot perimeter to reset the carry timer, and includes **Quick Queue Egg** controls (**Refresh Active Eggs**, **Queue Selected Egg**, **Clear Queue**) plus **Deliver Basket Now** and **Teleport To Plot** actions.
+  - **Auto Plant & Hatch**: plants highest-luck `Egg` tools onto open plot spots (with minimum rarity filter) and hatches `Ready` eggs on your plot automatically.
+- **Auto Pets & Progression**:
+  - **Auto Place / Swap Pets**: places your highest-scoring pets (`Income × Weight × MutationBonus`) on open plot slots and swaps out weaker placed pets (>5% upgrade).
+  - **Auto Feed Pets**: automatically equips and feeds selected food items to your placed pets.
+  - **Auto Shop & Rebirth**: listens to restocks to buy selected **Food** and **Radars / Gears** while preserving your **Keep Cash** reserve, plus **Auto Rebirth** and **Auto Claim Index Reward**.
+- **Egg & Player ESP**: shows every wild egg on the map through walls (filtering out other players' private eggs) with rarity colors, mutation, weight, distance, and 30-highlight cap, alongside customizable **Player ESP** with unique player colors and overhead stats.
+- **Movement, Server & Performance**: **Speed Boost** (pauses during farm flight), **Infinite Jump**, **Noclip**, **Instant Pickup** (`ProximityPrompt` 0s hold with clean restore), **Anti-AFK**, **Server Hop** (`Least Players`, `Most Players`, `Random`), **Rejoin**, **Job ID** join/copy, **Auto Load on Teleport**, **FPS Cap**, **Graphics Optimizer**, draggable **FPS & Ping HUD**, and **Data Scan** Discord webhook tools.
 
 ## Driving Empire
 
