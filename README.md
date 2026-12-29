@@ -11,6 +11,7 @@ Keyless automation scripts for Roblox. One loadstring works for every supported 
 | Ride a Pet | v1.0.2 |
 | Bloxstrike | v0.1 |
 | Driving Empire | v0.3.6 |
+| Command Huge Armies | v0.1 (beta) |
 
 ## How to run
 
@@ -215,3 +216,39 @@ Script by Allain. The UI is built on the Obsidian / Alexandria UI library by dei
 - **Races Tab**: Solo race track selector (`Circuit`, `Highway`, `Drag`, `Cross Country`, `Drawbridge`, `Around The Map`, `Sprint`) + Auto Race toggle and Multiplayer Auto Play layout (awaiting race scan capture).
 - **Player & Server Tools**: Anti-AFK, Low Power mode (disables 3D rendering), FPS Unlocker, Rejoin Same Server, Server Hop (avoids recently visited servers), and Auto-Reconnect.
 - **Data Scan (Local + Discord)**: Static Scan and Live Capture (`__namecall` return logging, `ProximityPrompt` inventory, `ModuleScript` listing, spawned objects, and GUI updates) saved directly to `Allain-Hub/scans/` and optionally uploaded to your Discord webhook.
+
+## Command Huge Armies
+
+Beta, and deliberately narrow: only the calls that were actually captured in `scans/Battlefield` are automated. One script covers both places (lobby `97821211884645` and battle `131274536397853`) and shows the tab for the half you are in.
+
+### Features
+
+**Lobby**
+- **Auto-Forge**: forges blacksmith upgrade nodes on the unit you pick with the same call the Blacksmith UI uses (`LobbyRemote:FireServer("upgrade", { node, unit })`), reads the server's `upgrade` reply for the result, and skips a node the server refuses. Unit list comes from your `Upgrades`, `UnitStats` and saved armies; node ids learned from other players' replicated `Upgrades` are tried before the generic list. Includes a **Keep Gold** reserve, a pause after N refusals, **Forge One Now** and **Reset Node Cache**.
+- **Account dashboard**: Gold, Gems, level/XP, wins/losses/battles, daily day and streak, clan, missions and claimed counts, saved armies, pending refunds, and whether you arrived from a battle.
+- **Clan state**: `ClanRemote:InvokeServer("state", nil)` reported as clan gold, gems, world keys and crest visibility.
+
+**Battle**
+- **Auto-Ready**: once the battle finishes building (`BattleBuild` reaches 1) sends `BattleRemotes.Request:FireServer("ready", 1)` and stops as soon as `BattleReadyId` reports ready, with an attempt cap and a **Force Ready** button.
+- **Match panel**: kind, layout, mode, scenario, funds, slots and player count from `MatchState`, the time limit, your nation, build/ready state, wall HP, breaches, capture, surrender state and deploy preset count.
+- **Battlefield roster**: groups the rendered soldier batches in `Workspace.Battlefield_Local` per nation and unit (CloseUps standing, Fallen/FallenFar down) plus the regiment marker count.
+
+**Scan**
+- Data Scan: static scan and live capture saved to `Allain-Hub/scans/` (and optionally a Discord webhook).
+
+### Not built yet
+
+These were in the plan but are missing from the scans, so they would only be guesses:
+
+- **Starting a match from the lobby** — the lobby capture only ever showed `LobbyRemote "upgrade"` and `"roomsWatch"`, never a queue/campaign/teleport request.
+- **Auto-deploy and the tactical bot** — `BattleRemotes.Request "order"` is only confirmed for `{ line = true, kind = "move", run = true, units = {...} }`, and the `units` field was truncated in the dump.
+- **Day/mission/clan-daily/refund claiming** — no request was captured for them.
+- **HP/morale ESP** — `BattleRemotes.State` is a binary buffer (`buffer: 0x...`), so there is no readable per-regiment health or morale table client-side.
+
+Run a Scan live capture while starting a match and while issuing a charge, and those gaps can be filled in.
+
+### Default keybinds
+
+| Key | Toggles |
+| --- | --- |
+| RightControl | Menu |

@@ -79,6 +79,13 @@ local GAMES = {
 		placeIds = { 537413528 },
 		nameMatches = { "build a boat for treasure" },
 	},
+	{
+		name = "Command Huge Armies",
+		file = "games-obfuscated/command-huge-armies.obfuscated.lua",
+		gameIds = { 10775042455 },
+		placeIds = { 97821211884645, 131274536397853 },
+		nameMatches = { "command huge armies" },
+	},
 }
 
 if not game:IsLoaded() then
