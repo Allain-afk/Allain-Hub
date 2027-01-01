@@ -6,6 +6,12 @@
     "bytes": 28319
   },
   {
+    "name": "[Anime] Attack on Titan - Vogel im Kafig",
+    "category": "Anime",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Attack%20on%20Titan%20-%20Vogel%20im%20K%25E4fig.mid",
+    "bytes": 15312
+  },
+  {
     "name": "[Anime] Avatar: TLA - Leaves From The Vine",
     "category": "Anime",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Avatar_%20The%20Last%20Airbender%20-%20Leaves%20From%20The%20Vine.mid",
@@ -48,10 +54,22 @@
     "bytes": 16949
   },
   {
+    "name": "[Anime] Evangelion - Komm, susser Tod",
+    "category": "Anime",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Komm%2C%20susser%20Tod%20-%20EoE%20(FIXED%202).mid",
+    "bytes": 17827
+  },
+  {
     "name": "[Anime] Fairy Tail - Main Theme (Piano)",
     "category": "Anime",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Fairy%20Tail%20-%20Main%20Theme%20%28Piano%20Ver%29.mid",
     "bytes": 4019
+  },
+  {
+    "name": "[Anime] Fairy Tail - Sad Theme (Piano)",
+    "category": "Anime",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Fairy%20Tail%20-%20Sad%20Theme%20(Piano).mid",
+    "bytes": 3066
   },
   {
     "name": "[Anime] Hatsune Miku - Senbonzakura",
@@ -108,6 +126,18 @@
     "bytes": 5588
   },
   {
+    "name": "[Anime] Jujutsu Kaisen - If I Am With You",
+    "category": "Anime",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Jujutsu_Kaisen_-_If_I_Am_With_You.mid",
+    "bytes": 10822
+  },
+  {
+    "name": "[Anime] Jujutsu Kaisen - Where Our Blue Is (Ao no Sumika)",
+    "category": "Anime",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Where%20our%20Blue%20is%20Ao%20no%20Sumika.mid",
+    "bytes": 13103
+  },
+  {
     "name": "[Anime] Kasane Teto - Ochame Kinou",
     "category": "Anime",
     "url": "https://raw.githubusercontent.com/KiyoEditz/Maestro/main/Mischievous%20Function%20%28Ochame%20Kinou%29%20-%20Kasane%20Teto%20%28WIP%29.mid",
@@ -126,6 +156,12 @@
     "bytes": 29290
   },
   {
+    "name": "[Anime] Naruto - Hokage's Funeral (Grief and Sorrow)",
+    "category": "Anime",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Naruto%20-%20Grief%20and%20Sorrow%20(Hokage's%20Funeral)%20Medley.mid",
+    "bytes": 6183
+  },
+  {
     "name": "[Anime] Naruto Shippuden - Blue Bird",
     "category": "Anime",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Blue%20Bird%20-%20Naruto%20Shippuden%20OP3.mid",
@@ -136,6 +172,12 @@
     "category": "Anime",
     "url": "https://raw.githubusercontent.com/KiyoEditz/Maestro/main/Rokudenashi%20-%20The%20Voice%20-%20Tada%20Koe%20Hitotsu.mid.mid",
     "bytes": 14902
+  },
+  {
+    "name": "[Anime] The Promised Neverland - Isabella's Lullaby",
+    "category": "Anime",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Isabellas_Lullaby.mid.mid",
+    "bytes": 4537
   },
   {
     "name": "[Anime] Tokyo Ghoul - Unravel (Full)",
@@ -160,6 +202,12 @@
     "category": "Anime",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Hikaru%20Nara.mid",
     "bytes": 7990
+  },
+  {
+    "name": "[Anime] Your Lie in April - Orange",
+    "category": "Anime",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Orange_-_Your_Lie_in_April.mid",
+    "bytes": 12861
   },
   {
     "name": "[Anime] Your Name - Mitsuha's Theme",
@@ -248,8 +296,8 @@
   {
     "name": "[Pop] Avicii - Wake Me Up",
     "category": "Pop",
-    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/avicii-wake_me_up.mid",
-    "bytes": 87781
+    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/wakemeup.mid",
+    "bytes": 62511
   },
   {
     "name": "[Pop] Backstreet Boys - I Want It That Way",
@@ -618,6 +666,12 @@
     "bytes": 886
   },
   {
+    "name": "[Pop] Rex Orange County - Pluto Projector",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Pluto%20Projector%20-%20Rex%20Orange%20County%20.mid",
+    "bytes": 33932
+  },
+  {
     "name": "[Pop] Rex Orange County - THE SHADE",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/rex%20orange%20county%20the%20shade%20piano%20cover%20midi.mid.mid",
@@ -732,6 +786,12 @@
     "bytes": 121041
   },
   {
+    "name": "[Game] Animal Crossing - Main Theme (New Horizons)",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Main%20Theme%20(Animal%20Crossing%20New%20Horizons).mid",
+    "bytes": 9752
+  },
+  {
     "name": "[Game] Bad Piggies Theme",
     "category": "Game",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Bad%20Piggies%20-%20Main%20Theme%20by%20Funkfan.mid",
@@ -810,10 +870,22 @@
     "bytes": 18461
   },
   {
+    "name": "[Game] Genshin Impact - Fontaine (Le Souvenir)",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Le%20Souvenir%20avec%20le%20crepuscule%20-%20Fontaine%20_%20Genshin%20Impact.mid",
+    "bytes": 25597
+  },
+  {
     "name": "[Game] Genshin Impact - Furina Theme",
     "category": "Game",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Furina_%20All%20the%20World%27s%20a%20Stage%20%28Furina%20Theme%29%20-%20Genshin%20Impact.mid",
     "bytes": 30145
+  },
+  {
+    "name": "[Game] Genshin Impact - Good Night Liyue",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Genshin%20Impact_%20Good%20Night%20Liyue%20(Pixel-Phil).mid",
+    "bytes": 3350
   },
   {
     "name": "[Game] Geometry Dash - Back on Track",
@@ -852,6 +924,12 @@
     "bytes": 19695
   },
   {
+    "name": "[Game] Kingdom Hearts - Dearly Beloved",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Kingdom%20Hearts%20-%20Dearly%20Beloved.mid",
+    "bytes": 1285
+  },
+  {
     "name": "[Game] Minecraft - Alpha",
     "category": "Game",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/C418_-_Alpha.mid",
@@ -864,16 +942,34 @@
     "bytes": 21387
   },
   {
+    "name": "[Game] Minecraft - Creator (Lena Raine)",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Lena%20Raine%20-%20Creator%20(Minecraft%20OST).mid",
+    "bytes": 29760
+  },
+  {
     "name": "[Game] Minecraft - Danny",
     "category": "Game",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/C418%20-%20Danny%20%28Minecraft%20OST%29.mid",
     "bytes": 5958
   },
   {
+    "name": "[Game] Minecraft - Living Mice (C418)",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Minecraft%20-%20LivingMice.mid",
+    "bytes": 4086
+  },
+  {
     "name": "[Game] Minecraft - Mice on Venus",
     "category": "Game",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Mice%20on%20Venus%20-%20Minecraft.mid",
     "bytes": 5651
+  },
+  {
+    "name": "[Game] Minecraft - Moog City (C418)",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Minecraft%20-%20MoogCity.mid",
+    "bytes": 5176
   },
   {
     "name": "[Game] Minecraft - Otherside",
@@ -900,10 +996,22 @@
     "bytes": 5733
   },
   {
+    "name": "[Game] Minecraft - The End (C418)",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/C418%20-%20The%20End.mid",
+    "bytes": 91786
+  },
+  {
     "name": "[Game] OMORI - Duet",
     "category": "Game",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/DUET%20%28OMORI%29.mid",
     "bytes": 5985
+  },
+  {
+    "name": "[Game] Persona 5 - Last Surprise",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Last%20Surprise%20-%20Persona%205%20Strikers.mid",
+    "bytes": 94183
   },
   {
     "name": "[Game] Pokemon - Accumula Town (Furret Walk)",
@@ -972,6 +1080,18 @@
     "bytes": 20046
   },
   {
+    "name": "[Game] Undertale - Fallen Down (Reprise)",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Undertale%20-%20Fallen%20Down%20(Reprise).mid.mid",
+    "bytes": 8778
+  },
+  {
+    "name": "[Game] Undertale - Finale",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Undertale%20-%20Finale.mid",
+    "bytes": 8437
+  },
+  {
     "name": "[Game] Undertale - Hopes and Dreams",
     "category": "Game",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Hopes%20and%20Dreams%20-%20Undertale%20%28WIP%29.mid",
@@ -982,6 +1102,12 @@
     "category": "Game",
     "url": "https://raw.githubusercontent.com/KiyoEditz/Maestro/main/Undertale%20-%20Megalovania%20%28Remaster%20coming%20no%20soon%29.mid",
     "bytes": 92526
+  },
+  {
+    "name": "[Game] Undertale - Spider Dance",
+    "category": "Game",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Undertale%20-%20Spider%20Dance.mid",
+    "bytes": 10223
   },
   {
     "name": "[Game] Wii - Mii Channel Theme",
@@ -1024,12 +1150,6 @@
     "category": "Film",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Avengers-Endgame-Portals.mid",
     "bytes": 17882
-  },
-  {
-    "name": "[Film] Avicii - Wake Me Up",
-    "category": "Film",
-    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/wakemeup.mid",
-    "bytes": 62511
   },
   {
     "name": "[Film] Back to the Future - Main Theme",
@@ -1098,6 +1218,18 @@
     "bytes": 50503
   },
   {
+    "name": "[Film] La La Land - Mia & Sebastian's Theme",
+    "category": "Film",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Mia%20%26%20Sebastian's%20Theme%20(La%20La%20Land%20Soundtrack).mid",
+    "bytes": 2311
+  },
+  {
+    "name": "[Film] Money Heist - Bella Ciao",
+    "category": "Film",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Main-Bella%20ciao.mid",
+    "bytes": 6819
+  },
+  {
     "name": "[Film] Pirates of the Caribbean - Davy Jones Theme",
     "category": "Film",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Davy%20Jones%20Theme%20%28Pirates%20of%20the%20Caribbean%29.mid",
@@ -1114,12 +1246,6 @@
     "category": "Film",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/For%20the%20Damaged%20Coda%20%28Rick%20and%20Morty%20Theme%29.mid",
     "bytes": 9909
-  },
-  {
-    "name": "[Film] Rick Astley - Never Gonna Give You Up",
-    "category": "Film",
-    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/Never%20gonna%20give%20you%20up.mid",
-    "bytes": 70081
   },
   {
     "name": "[Film] Rocky - Eye of the Tiger",
@@ -1318,6 +1444,12 @@
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Debussy/debussy_cc_6.mid",
     "bytes": 12867
+  },
+  {
+    "name": "[Classical] Erik Satie - Gnossienne No. 5",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Gnossienne%205.mid",
+    "bytes": 17479
   },
   {
     "name": "[Classical] Erik Satie - Gymnopedie No. 1",
@@ -1564,6 +1696,12 @@
     "category": "Meme",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/It%27s%20just%20a%20burning%20memory%20-%20A1.mid",
     "bytes": 22819
+  },
+  {
+    "name": "[Meme] Rick Astley - Never Gonna Give You Up",
+    "category": "Meme",
+    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/Never%20gonna%20give%20you%20up.mid",
+    "bytes": 70081
   },
   {
     "name": "[Meme] Smash Mouth - All Star",
