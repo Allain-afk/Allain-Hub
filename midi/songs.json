@@ -174,6 +174,12 @@
     "bytes": 22245
   },
   {
+    "name": "[Pop] a-ha - Take On Me",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/A%20HA.Take%20on%20me%20%20K.mid",
+    "bytes": 47731
+  },
+  {
     "name": "[Pop] ABBA - Dancing Queen",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/ABBA%20-%20Dancing%20Queen.mid",
@@ -228,10 +234,22 @@
     "bytes": 2675
   },
   {
+    "name": "[Pop] Avicii - The Nights",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/The%20Nights%20-%20Avicii.mid",
+    "bytes": 97258
+  },
+  {
     "name": "[Pop] Avicii - Waiting For Love",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Avicii%20-%20Waiting%20for%20love.mid",
     "bytes": 3615
+  },
+  {
+    "name": "[Pop] Avicii - Wake Me Up",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/avicii-wake_me_up.mid",
+    "bytes": 87781
   },
   {
     "name": "[Pop] Backstreet Boys - I Want It That Way",
@@ -258,6 +276,12 @@
     "bytes": 56559
   },
   {
+    "name": "[Pop] Coldplay - Yellow",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Coldplay%20-%20Yellow.mid",
+    "bytes": 15449
+  },
+  {
     "name": "[Pop] Coolio - Gangsta's Paradise",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Coolio%20-%20Gangstas%20Paradise.mid",
@@ -282,6 +306,12 @@
     "bytes": 68472
   },
   {
+    "name": "[Pop] David Guetta ft. Sia - Titanium",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/David%20Guetta%20Titanium%20instrumental.mid",
+    "bytes": 76783
+  },
+  {
     "name": "[Pop] Dr. Dre - Still D.R.E.",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Dr%20Dre%20-%20Still%20Dre.mid",
@@ -294,10 +324,28 @@
     "bytes": 240051
   },
   {
+    "name": "[Pop] Elley Duhe - Middle of the Night (Piano)",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Elley%20Duh%C3%A9%20-%20Middle%20Of%20The%20Night%20(Piano).mid",
+    "bytes": 13976
+  },
+  {
+    "name": "[Pop] Elton John - Bennie and the Jets",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Elton%20John%20-%20Bennie%20and%20the%20Jets%20-%20Edit%20by%20Sesh.mid.mid",
+    "bytes": 31094
+  },
+  {
     "name": "[Pop] Elton John - I'm Still Standing",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Elton%20John%20-%20I%27m%20still%20standing.mid",
     "bytes": 39644
+  },
+  {
+    "name": "[Pop] Elton John - Rocket Man",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Elton%20John%20-%20Rocket%20Man.mid",
+    "bytes": 42016
   },
   {
     "name": "[Pop] Eminem - Lose Yourself",
@@ -318,6 +366,18 @@
     "bytes": 13451
   },
   {
+    "name": "[Pop] Foo Fighters - Everlong (Piano)",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/everlong%20piano.mid",
+    "bytes": 57449
+  },
+  {
+    "name": "[Pop] Foster The People - Pumped Up Kicks (Piano)",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Pumped%20Up%20Kicks%20-%20Piano_Solo.mid",
+    "bytes": 19946
+  },
+  {
     "name": "[Pop] Frank Sinatra - Fly Me to the Moon",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Fly-Me-To-The-Moon.mid",
@@ -336,10 +396,28 @@
     "bytes": 37377
   },
   {
+    "name": "[Pop] Green Day - 21 Guns",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/21%20Guns%20(Green%20Day).mid",
+    "bytes": 22290
+  },
+  {
     "name": "[Pop] Green Day - Boulevard of Broken Dreams",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Boulevard%20of%20Broken%20Dreams.mid",
     "bytes": 34541
+  },
+  {
+    "name": "[Pop] Green Day - Wake Me Up When September Ends",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Green%20Day%20-%20Wake%20Me%20Up%20When%20September%20Ends.mid",
+    "bytes": 27053
+  },
+  {
+    "name": "[Pop] Hozier - Take Me To Church",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Take%20Me%20To%20Church%20-%20Hozier.mid",
+    "bytes": 6090
   },
   {
     "name": "[Pop] Imagine Dragons - Believer",
@@ -348,10 +426,34 @@
     "bytes": 13210
   },
   {
+    "name": "[Pop] Imagine Dragons - Demons",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Demons-%20Imagine%20Dragons.mid",
+    "bytes": 20505
+  },
+  {
+    "name": "[Pop] Imagine Dragons - Enemy (Piano)",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Enemy%20Imagine%20Dragons%20PIANO%20-%20MIDI.mid.mid",
+    "bytes": 13790
+  },
+  {
     "name": "[Pop] John Denver - Take Me Home, Country Roads",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/John%20Denver%20-%20Take%20Me%20Home%20Country%20Roads.mid",
     "bytes": 27517
+  },
+  {
+    "name": "[Pop] John Lennon - Imagine",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/John%20Lennon%20-%20Imagine.mid",
+    "bytes": 22729
+  },
+  {
+    "name": "[Pop] Joji - Glimpse of Us",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/joji%20glimpse%20of%20us%20piano%20cover%20midi%202.mid.mid",
+    "bytes": 11087
   },
   {
     "name": "[Pop] JVKE - Golden Hour",
@@ -360,16 +462,58 @@
     "bytes": 24415
   },
   {
+    "name": "[Pop] Keane - Somewhere Only We Know",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Somewhere%20Only%20We%20Know%20-%20xRyZe14x.mid",
+    "bytes": 59452
+  },
+  {
     "name": "[Pop] Laufey - From The Start",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/From%20the%20start%20-%20Laufey.mid",
     "bytes": 12436
   },
   {
+    "name": "[Pop] Leonard Cohen - Hallelujah",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Leonard%20Cohen%20-%20Hallelujah.mid",
+    "bytes": 13041
+  },
+  {
+    "name": "[Pop] Lewis Capaldi - Someone You Loved",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Lewis%20Capaldi%20by%20Someone%20You%20Loved.mid",
+    "bytes": 8311
+  },
+  {
+    "name": "[Pop] Linkin Park - In The End (Piano)",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Tommee%20Profitt%20-%20In%20The%20End%20%5BArr%20_%20PianoX%5D.mid",
+    "bytes": 7632
+  },
+  {
+    "name": "[Pop] Linkin Park - Numb",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/linkin_park-numb.mid",
+    "bytes": 32395
+  },
+  {
     "name": "[Pop] Lynyrd Skynyrd - Free Bird",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Free%20Bird%20-%20Lynyrd%20Skynyrd.mid",
     "bytes": 113548
+  },
+  {
+    "name": "[Pop] Maroon 5 - Memories",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Maroon%205%20-%20Memories.mid",
+    "bytes": 25359
+  },
+  {
+    "name": "[Pop] Maroon 5 - Payphone",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Maroon%205%20-%20Payphone%20%20Naraka.mid",
+    "bytes": 18984
   },
   {
     "name": "[Pop] Michael Jackson - Beat It",
@@ -384,10 +528,64 @@
     "bytes": 55342
   },
   {
+    "name": "[Pop] Miki Matsubara - Stay With Me",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Miki%20Matsubara%20-%20Stay%20With%20Me.mid.mid",
+    "bytes": 24376
+  },
+  {
+    "name": "[Pop] Mr.Kitty x The Neighbourhood - After Dark x Sweater Weather",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/After%20Dark%20x%20Sweater%20Weather.mid",
+    "bytes": 4268
+  },
+  {
+    "name": "[Pop] Nujabes - Aruarian Dance (Piano)",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Nujabes%20-%20Aruarian%20Dance%20(Piano%20%20%20Batery)%20-%20MIDI.mid.mid",
+    "bytes": 22878
+  },
+  {
+    "name": "[Pop] Oneheart x Reidenshi - snowfall",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/neheart__reidenshi_snowfall_piano_midi.mid",
+    "bytes": 3803
+  },
+  {
+    "name": "[Pop] OneRepublic - Counting Stars (Piano)",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Counting%20Stars%20Piano.mid",
+    "bytes": 55583
+  },
+  {
     "name": "[Pop] Ozzy Osbourne - Crazy Train",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Crazy%20Train-Ozzy%20Osbourne.mid",
     "bytes": 14587
+  },
+  {
+    "name": "[Pop] Passenger - Let Her Go",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/passenger-let_her_go.mid",
+    "bytes": 7118
+  },
+  {
+    "name": "[Pop] Phil Collins - In the Air Tonight",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/In%20the%20Air%20Tonight%20(Phil%20Collins).mid",
+    "bytes": 5962
+  },
+  {
+    "name": "[Pop] Plain White T's - Hey There Delilah (Piano)",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Plain%20White%20T's%20-%20Hey%20There%20Delilah%20(BM%20Piano).mid",
+    "bytes": 4279
+  },
+  {
+    "name": "[Pop] Post Malone - Circles",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/circles-post%20malone.mid",
+    "bytes": 29184
   },
   {
     "name": "[Pop] Queen - Bohemian Rhapsody",
@@ -402,16 +600,124 @@
     "bytes": 60046
   },
   {
+    "name": "[Pop] Radiohead - Creep",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Radiohead%20-%20Creep.mid",
+    "bytes": 16078
+  },
+  {
+    "name": "[Pop] Radiohead - Exit Music (For A Film)",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Exit%20Music%20(For%20A%20Film)%20-%20Radiohead.mid",
+    "bytes": 69389
+  },
+  {
+    "name": "[Pop] Radiohead - No Surprises",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Radiohead%20-%20No%20Surprises.mid",
+    "bytes": 886
+  },
+  {
+    "name": "[Pop] Rex Orange County - THE SHADE",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/rex%20orange%20county%20the%20shade%20piano%20cover%20midi.mid.mid",
+    "bytes": 7742
+  },
+  {
+    "name": "[Pop] Richy Mitch & The Coal Miners - Evergreen",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Evergreen%20-%20Ricky%20Mitch%20%26%20The%20Coal%20Miners%201.mid",
+    "bytes": 8172
+  },
+  {
+    "name": "[Pop] Rosa Walton - I Really Want to Stay at Your House",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/%E2%80%9CI%20Really%20Want%20to%20Stay%20At%20Your%20House%E2%80%9D%20by%20Rosa%20Walton%20Michi%20Cover..mid",
+    "bytes": 5481
+  },
+  {
+    "name": "[Pop] Sia - Snowman",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Snowman%20-%20Sia.mid",
+    "bytes": 3006
+  },
+  {
+    "name": "[Pop] Stephen Sanchez - Until I Found You",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Stephen%20Sanchez%20-%20Until%20I%20found%20You.mid",
+    "bytes": 7526
+  },
+  {
+    "name": "[Pop] Taylor Swift - You Belong With Me (Piano)",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/You%20Belong%20With%20Me%20by%20Taylor%20Swift%20(Piano%20Version).mid",
+    "bytes": 81419
+  },
+  {
     "name": "[Pop] Tears for Fears - Everybody Wants to Rule the World",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Everybody%20Wants%20To%20Rule%20The%20World.mid",
     "bytes": 12718
   },
   {
+    "name": "[Pop] The Beatles - Golden Slumbers",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/The%20Beatles%20-%20Golden%20Slumbers.mid",
+    "bytes": 8502
+  },
+  {
+    "name": "[Pop] The Beatles - Here Comes the Sun",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/The%20Beatles%20-%20Here%20Comes%20the%20Sun.mid",
+    "bytes": 41837
+  },
+  {
+    "name": "[Pop] The Beatles - Hey Jude",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/THE%20BEATLES.Hey%20Jude%20K.mid",
+    "bytes": 49006
+  },
+  {
+    "name": "[Pop] The Neighbourhood - Sweater Weather",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/sweater%20weather.mid",
+    "bytes": 5044
+  },
+  {
     "name": "[Pop] The Stranglers - Golden Brown",
     "category": "Pop",
     "url": "https://raw.githubusercontent.com/KiyoEditz/Maestro/main/The%20Stranglers%20-%20Golden%20Brown%20%28Updated%29.mid",
     "bytes": 55147
+  },
+  {
+    "name": "[Pop] Tom Odell - Another Love",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Tom%20Odell%20-%20Another%20Love.mid",
+    "bytes": 17133
+  },
+  {
+    "name": "[Pop] Toto - Africa",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/toto-africa.mid",
+    "bytes": 98639
+  },
+  {
+    "name": "[Pop] Twenty One Pilots - Heathens",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Twenty%20One%20Pilots%20-%20Heathens.mid",
+    "bytes": 17513
+  },
+  {
+    "name": "[Pop] Tyler, The Creator - See You Again",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/See%20You%20Again%20-%20Tyler%20The%20Creator.mid",
+    "bytes": 10608
+  },
+  {
+    "name": "[Pop] Vanessa Carlton - A Thousand Miles",
+    "category": "Pop",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Vanessa%20Carlton%20-%20A%20Thousand%20Miles.mid",
+    "bytes": 8322
   },
   {
     "name": "[Pop] VOJ & Narvent - Memory Reboot",
@@ -744,6 +1050,12 @@
     "bytes": 16172
   },
   {
+    "name": "[Film] Celine Dion - My Heart Will Go On (Titanic)",
+    "category": "Film",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/My-Heart-Will-Go-On-(From-'Titanic').mid",
+    "bytes": 23912
+  },
+  {
     "name": "[Film] Doctor Who - Full Main Theme (Piano)",
     "category": "Film",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Doctor%20Who%202014-2017%20Full%20Main%20Theme%20%28Piano%29.mid",
@@ -822,10 +1134,22 @@
     "bytes": 39116
   },
   {
+    "name": "[Classical] Albeniz - Asturias (Leyenda)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Albeniz/alb_se5.mid",
+    "bytes": 28357
+  },
+  {
     "name": "[Classical] Bach - Prelude and Fugue in C Major (BWV 846)",
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/reality3d/3d-piano-player/master/midi/bach_846.mid",
     "bytes": 12599
+  },
+  {
+    "name": "[Classical] Beethoven - Appassionata Sonata (3rd Mvt)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Beethoven/appass_3.mid",
+    "bytes": 67826
   },
   {
     "name": "[Classical] Beethoven - Fur Elise",
@@ -852,10 +1176,40 @@
     "bytes": 8003
   },
   {
+    "name": "[Classical] Beethoven - Pathetique Sonata (1st Mvt)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Beethoven/pathetique_1.mid",
+    "bytes": 54025
+  },
+  {
+    "name": "[Classical] Beethoven - Pathetique Sonata (2nd Mvt, Adagio)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Beethoven/pathetique_2.mid",
+    "bytes": 15424
+  },
+  {
+    "name": "[Classical] Beethoven - Pathetique Sonata (3rd Mvt, Rondo)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Beethoven/pathetique_3.mid",
+    "bytes": 28484
+  },
+  {
+    "name": "[Classical] Beethoven - Waldstein Sonata (1st Mvt)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Beethoven/waldstein_1.mid",
+    "bytes": 81048
+  },
+  {
     "name": "[Classical] Beethoven Virus",
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Beethoven%20Virus%20%281%29.mid",
     "bytes": 108870
+  },
+  {
+    "name": "[Classical] Bizet - Toreador March (Carmen)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/March%20of%20the%20Toreadors.mid.mid",
+    "bytes": 22258
   },
   {
     "name": "[Classical] Boccherini - Minuet (String Quintet Op. 11 No. 5)",
@@ -870,10 +1224,46 @@
     "bytes": 54630
   },
   {
+    "name": "[Classical] Chopin - Aeolian Harp Etude (Op. 25 No. 1)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Chopin/chpn_op25_e1.mid",
+    "bytes": 23690
+  },
+  {
+    "name": "[Classical] Chopin - Ballade No. 1 in G Minor (Op. 23)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Chopin/chpn_op23.mid",
+    "bytes": 58057
+  },
+  {
+    "name": "[Classical] Chopin - Black Keys Etude (Op. 10 No. 5)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Chopin/chpn_op10_e05.mid",
+    "bytes": 12868
+  },
+  {
     "name": "[Classical] Chopin - Etude Op. 10 No. 4 (Torrent)",
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/KiyoEditz/Maestro/main/Chopin%20-%20Etude%20Op.%2010%20No.%204%20.mid",
     "bytes": 17487
+  },
+  {
+    "name": "[Classical] Chopin - Fantaisie-Impromptu (Op. 66)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Chopin/chpn_op66.mid",
+    "bytes": 37696
+  },
+  {
+    "name": "[Classical] Chopin - Funeral March (Sonata No. 2, 3rd Mvt)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Chopin/chpn_op35_3.mid",
+    "bytes": 24430
+  },
+  {
+    "name": "[Classical] Chopin - Grande Valse Brillante (Op. 18)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Chopin/chp_op18.mid",
+    "bytes": 42992
   },
   {
     "name": "[Classical] Chopin - Heroic Polonaise (Op. 53)",
@@ -888,10 +1278,46 @@
     "bytes": 10512
   },
   {
+    "name": "[Classical] Chopin - Nocturne in D-flat Major (Op. 27 No. 2)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Chopin/chpn_op27_2.mid",
+    "bytes": 23292
+  },
+  {
+    "name": "[Classical] Chopin - Ocean Etude (Op. 25 No. 12)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Chopin/chpn_op25_e12.mid",
+    "bytes": 37087
+  },
+  {
+    "name": "[Classical] Chopin - Raindrop Prelude (Op. 28 No. 15)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Chopin/chpn-p15.mid",
+    "bytes": 20208
+  },
+  {
     "name": "[Classical] Chopin - Revolutionary Etude",
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Chopin%27s%20revolutionary%20etude.mid",
     "bytes": 6288
+  },
+  {
+    "name": "[Classical] Chopin - Winter Wind Etude (Op. 25 No. 11)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Chopin/chpn_op25_e11.mid",
+    "bytes": 23640
+  },
+  {
+    "name": "[Classical] Debussy - Clair de Lune",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Debussy/deb_clai.mid",
+    "bytes": 17112
+  },
+  {
+    "name": "[Classical] Debussy - Golliwogg's Cakewalk",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Debussy/debussy_cc_6.mid",
+    "bytes": 12867
   },
   {
     "name": "[Classical] Erik Satie - Gymnopedie No. 1",
@@ -900,16 +1326,64 @@
     "bytes": 3857
   },
   {
+    "name": "[Classical] Fucik - Entry of the Gladiators",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Entry%20of%20the%20Gladiators.%20(March%20of%20Triumph).mid",
+    "bytes": 24122
+  },
+  {
     "name": "[Classical] Grieg - In the Hall of the Mountain King",
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/In%20the%20hall%20of%20the%20Mountain%20King.mid",
     "bytes": 12818
   },
   {
+    "name": "[Classical] Grieg - Wedding Day at Troldhaugen",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Grieg/grieg_wedding.mid",
+    "bytes": 34219
+  },
+  {
+    "name": "[Classical] Liszt - Hungarian Rhapsody No. 2",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Liszt/liz_rhap02.mid",
+    "bytes": 67425
+  },
+  {
+    "name": "[Classical] Liszt - La Campanella",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Liszt/liz_et3.mid",
+    "bytes": 39023
+  },
+  {
+    "name": "[Classical] Liszt - Liebestraum No. 3",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Liszt/liz_liebestraum.mid",
+    "bytes": 21713
+  },
+  {
+    "name": "[Classical] Liszt - Mazeppa (Transcendental Etude No. 4)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Liszt/liz_et_trans4.mid",
+    "bytes": 67874
+  },
+  {
+    "name": "[Classical] Ludovico Einaudi - Experience",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Ludovico%20Einaudi%20-%20Experience.mid",
+    "bytes": 27044
+  },
+  {
     "name": "[Classical] Monti - Czardas",
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Czardas.mid",
     "bytes": 22814
+  },
+  {
+    "name": "[Classical] Mozart - Piano Concerto No. 21 (Elvira Madigan)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/mozart-piano-concerto-21-2-elvira-madigan-piano-solo.mid",
+    "bytes": 20438
   },
   {
     "name": "[Classical] Mozart - Piano Sonata No. 11 (1st Mvt, K.331)",
@@ -924,6 +1398,12 @@
     "bytes": 31163
   },
   {
+    "name": "[Classical] Mozart - Turkish March (Rondo Alla Turca)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Mozart/mz_331_3.mid",
+    "bytes": 26436
+  },
+  {
     "name": "[Classical] Offenbach - Can-Can",
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/CAN-CAN.MID",
@@ -936,10 +1416,28 @@
     "bytes": 6811
   },
   {
+    "name": "[Classical] Rachmaninoff - Prelude in C# Minor (Op. 3 No. 2)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Rachmaninoff/rac_op3_2.mid",
+    "bytes": 15429
+  },
+  {
+    "name": "[Classical] Rachmaninoff - Prelude in G Minor (Op. 23 No. 5)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Rachmaninoff/rac_op23_5.mid",
+    "bytes": 31238
+  },
+  {
     "name": "[Classical] Rossini - The Barber of Seville (Overture)",
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Barber-Of-Seville-%28Ouverture%29.mid",
     "bytes": 129906
+  },
+  {
+    "name": "[Classical] Schubert - Ave Maria",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Schubert%20_%20Ave%20Maria%20(redone%202).mid",
+    "bytes": 55185
   },
   {
     "name": "[Classical] Schubert - Erlkonig",
@@ -954,10 +1452,34 @@
     "bytes": 54795
   },
   {
+    "name": "[Classical] Schumann - Traumerei (Op. 15 No. 7)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Schumann/scn15_7.mid",
+    "bytes": 5393
+  },
+  {
     "name": "[Classical] Scott Joplin - Maple Leaf Rag",
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/JOPLIN.Maple%20leaf%20rag.mid",
     "bytes": 17723
+  },
+  {
+    "name": "[Classical] Scott Joplin - The Entertainer",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Scott%20Joplin%20-%20The%20Entertainer.mid",
+    "bytes": 5372
+  },
+  {
+    "name": "[Classical] Strauss - Radetzky March",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Radetzky-Marsch.mid",
+    "bytes": 41973
+  },
+  {
+    "name": "[Classical] Tchaikovsky - 1812 Overture",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Overture%201812%20-%20Peter%20Tchaikovsky.mid.mid",
+    "bytes": 245319
   },
   {
     "name": "[Classical] Tchaikovsky - Piano Concerto No. 1",
@@ -966,10 +1488,40 @@
     "bytes": 556213
   },
   {
+    "name": "[Classical] Tchaikovsky - The Seasons: June (Barcarolle)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/cheriell/ClassicalPianoMIDI-dataset/main/midis/Tchaikovsky/ty_juni.mid",
+    "bytes": 17545
+  },
+  {
+    "name": "[Classical] Traditional - Greensleeves",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Traditional%20-%20Greensleeves.mid",
+    "bytes": 10447
+  },
+  {
+    "name": "[Classical] Traditional - Jingle Bells",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Jingle-Bells-1.mid",
+    "bytes": 30448
+  },
+  {
+    "name": "[Classical] Traditional - Silent Night",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Silent%20Night.mid",
+    "bytes": 4386
+  },
+  {
     "name": "[Classical] Vivaldi - Four Seasons Winter (Rousseau)",
     "category": "Classical",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Antonio%20Vivaldi%20-%20The%20Four%20Seasons%20%5BWinter%20Mvt%201.%5D%20%28Rousseau%20Cover%29.mid",
     "bytes": 24011
+  },
+  {
+    "name": "[Classical] Wagner - Bridal Chorus (Wedding March)",
+    "category": "Classical",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Bridal-March-(Wedding-March).mid",
+    "bytes": 4764
   },
   {
     "name": "[Classical] Yiruma - River Flows in You",
