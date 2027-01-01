@@ -86,6 +86,13 @@ local GAMES = {
 		placeIds = { 97821211884645, 131274536397853 },
 		nameMatches = { "command huge armies" },
 	},
+	{
+		name = "Are you lonely",
+		file = "games-obfuscated/are-you-lonely-relapse.obfuscated.lua",
+		gameIds = { 6318887244 },
+		placeIds = { 18649596490 },
+		nameMatches = { "are you lonely" },
+	},
 }
 
 if not game:IsLoaded() then
