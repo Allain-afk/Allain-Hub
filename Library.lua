@@ -9398,6 +9398,10 @@ do
 
                 Library:UpdateDependencyBoxes()
                 Dropdown:RunChanged()
+
+                if not Info.Multi and Info.CloseOnSelect then
+                    MenuTable:Close()
+                end
             end))
 
             table.insert(Dropdown.Connections, Button.MouseEnter:Connect(function()
@@ -9678,6 +9682,10 @@ do
             end
 
             Dropdown:BuildDropdownList()
+        end
+
+        function Dropdown:Close()
+            MenuTable:Close()
         end
 
         function Dropdown:SetDisabled(Disabled: boolean)
