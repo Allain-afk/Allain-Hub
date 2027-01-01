@@ -574,5 +574,11 @@
     "bpm": 72,
     "rh": "G5:1 Eb5:0.5 F5:0.5 G5:1.5 Eb5:0.5 | C5:2 G4:2 |\nAb4:1 C5:0.5 Eb5:0.5 F5:1.5 Eb5:0.5 | D5:3 R:1 |\nEb5:1 F5:0.5 G5:0.5 Bb5:1.5 G5:0.5 | Ab5:2 F5:2 |\nG5:1 F5:0.5 Eb5:0.5 D5:1.5 B4:0.5 | C5:3 R:1 |\nC6:1.5 Bb5:0.5 Ab5:1 G5:1 | F5:1.5 G5:0.5 Ab5:2 |\nBb5:1.5 Ab5:0.5 G5:1 Eb5:1 | F5:2 D5:2 |\nC6:1.5 Bb5:0.5 Ab5:1 G5:1 | F5:1.5 Eb5:0.5 D5:2 |\nEb5:1 G5:1 F5:1 D5:1 | C4+Eb4+G4+C5:4",
     "lh": "P1 C3:0.5 G3 C4 Eb4 G3 C4 Eb4 G3 | P Ab2:0.5 Eb3 Ab3 C4 Eb3 Ab3 C4 Eb3 |\nP F2:0.5 C3 F3 Ab3 C3 F3 Ab3 C3 | P G2:0.5 D3 G3 B3 D3 G3 B3 D3 |\nP C3:0.5 G3 C4 Eb4 G3 C4 Eb4 G3 | P Ab2:0.5 Eb3 Ab3 C4 Eb3 Ab3 C4 Eb3 |\nP F2:0.5 C3 F3 Ab3 C3 F3 Ab3 C3 | P G2:0.5 D3 G3 B3 D3 G3 B3 D3 |\nP C3+G3+Eb4:4 | P Ab2+Eb3+C4:4 |\nP Eb2+Bb2+G3:4 | P G2+D3+B3:4 |\nP C3+G3+Eb4:2 Ab2+Eb3+C4:2 | P F2+C3+Ab3:2 G2+D3+B3:2 |\nP F2+C3+Ab3:2 G2+D3+B3:2 | P C3+G3+C4:4 P0"
+  },
+  {
+    "name": "[Pop] Lil Eddie — Statue",
+    "bpm": 96,
+    "rh": "F5:1 Ab5:0.5 Db6:0.5 C6:1.5 Ab5:0.5 | Bb5:2 F5:2 |\nGb5:1 Bb5:0.5 Db6:0.5 C6:1.5 Bb5:0.5 | Ab5:3 R:1 |\nAb5:1 F5:0.5 Eb5:0.5 Db5:1.5 F5:0.5 | Gb5:2 Db5:2 |\nEb5:1 F5:0.5 Gb5:0.5 Ab5:1.5 F5:0.5 | Eb5:3 R:1 |\nBb5:1.5 Ab5:0.5 Gb5:1 Db5:1 | Ab5:1.5 Bb5:0.5 C6:2 |\nDb6:1.5 C6:0.5 Bb5:1 Ab5:1 | Gb5:2 F5:2 |\nBb5:1.5 Ab5:0.5 Gb5:1 F5:1 | Eb5:1.5 F5:0.5 Gb5:2 |\nAb5:1 Gb5:1 F5:1 Eb5:1 | Db5+F5+Ab5+Db6:4",
+    "lh": "P1 Db2:0.5 Ab2 Db3 F3 Ab2 Db3 F3 Ab2 | P Bb2:0.5 F3 Bb3 Db4 F3 Bb3 Db4 F3 |\nP Gb2:0.5 Db3 Gb3 Bb3 Db3 Gb3 Bb3 Db3 | P Ab2:0.5 Eb3 Ab3 C4 Eb3 Ab3 C4 Eb3 |\nP Db2:0.5 Ab2 Db3 F3 Ab2 Db3 F3 Ab2 | P Bb2:0.5 F3 Bb3 Db4 F3 Bb3 Db4 F3 |\nP Gb2:0.5 Db3 Gb3 Bb3 Db3 Gb3 Bb3 Db3 | P Ab2:0.5 Eb3 Ab3 C4 Eb3 Ab3 C4 Eb3 |\nP Gb2+Db3+Bb3:4 | P Db2+Ab2+F3:4 |\nP Bb2+F3+Db4:4 | P Ab2+Eb3+C4:4 |\nP Gb2+Db3+Bb3:2 Db2+Ab2+F3:2 | P Bb2+F3+Db4:2 Ab2+Eb3+C4:2 |\nP Gb2+Db3+Bb3:2 Ab2+Eb3+C4:2 | P Db2+Ab2+Db3:4 P0"
   }
 ]
