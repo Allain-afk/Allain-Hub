@@ -11295,13 +11295,11 @@ function Library:Notify(...)
         ZIndex = 5,
         Parent = FakeBackground,
     })
-    table.insert(
-        Library.Corners,
-        New("UICorner", {
-            CornerRadius = UDim.new(0, Library.CornerRadius),
-            Parent = Holder,
-        })
-    )
+    local HolderCorner = New("UICorner", {
+        CornerRadius = UDim.new(0, Library.CornerRadius),
+        Parent = Holder,
+    })
+    table.insert(Library.Corners, HolderCorner)
     Library:AddOutline(Holder)
 
     local ContentHolder = New("Frame", {
@@ -11567,6 +11565,12 @@ function Library:Notify(...)
 
         task.delay(Library.NotifyTweenInfo.Time, function()
             Library.Notifications[FakeBackground] = nil
+            if HolderCorner then
+                local CornerIdx = table.find(Library.Corners, HolderCorner)
+                if CornerIdx then
+                    table.remove(Library.Corners, CornerIdx)
+                end
+            end
             FakeBackground:Destroy()
         end)
     end
