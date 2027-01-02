@@ -108,6 +108,282 @@
     "bytes": 10141
   },
   {
+    "name": "[Chinese] A Si - Super Idol (105°C)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/%E7%83%AD%E7%88%B1105%C2%B0C%E7%9A%84%E4%BD%A0.mid",
+    "bytes": 9066
+  },
+  {
+    "name": "[Chinese] Chen Li - Flammable and Explosive (Yi Ran Yi Bao Zha)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/502/502.mid",
+    "bytes": 11872
+  },
+  {
+    "name": "[Chinese] Chopstick Brothers - Little Apple (Xiao Ping Guo)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/336/336.mid",
+    "bytes": 17599
+  },
+  {
+    "name": "[Chinese] Dong Zhen - Sword Like a Dream (Dao Jian Ru Meng)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/200/200.mid",
+    "bytes": 12934
+  },
+  {
+    "name": "[Chinese] Eason Chan - Lonely Warrior (Gu Yong Zhe)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/%E5%AD%A4%E5%8B%87%E8%80%85.mid",
+    "bytes": 11124
+  },
+  {
+    "name": "[Chinese] Fei Yu-ching - Yi Jian Mei (Xue Hua Piao Piao)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/017/017.mid",
+    "bytes": 10515
+  },
+  {
+    "name": "[Chinese] G.E.M. - Light Years Away (Guang Nian Zhi Wai)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/170/170.mid",
+    "bytes": 19914
+  },
+  {
+    "name": "[Chinese] Gao Shengmei - Wait a Thousand Years (Qian Nian Deng Yi Hui)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/221/221.mid",
+    "bytes": 14779
+  },
+  {
+    "name": "[Chinese] Happy Fight the Landlord (Huan Le Dou Di Zhu)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/%E6%AC%A2%E4%B9%90%E6%96%97%E5%9C%B0%E4%B8%BB.mid",
+    "bytes": 8850
+  },
+  {
+    "name": "[Chinese] Hebe Tien - A Little Happiness (Xiao Xing Yun)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/330/330.mid",
+    "bytes": 10214
+  },
+  {
+    "name": "[Chinese] Hu Ge - Carefree Sigh (Xiao Yao Tan)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/815/815.mid",
+    "bytes": 18024
+  },
+  {
+    "name": "[Chinese] Hu Xia - Those Bygone Years (Na Xie Nian)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/823/823.mid",
+    "bytes": 20564
+  },
+  {
+    "name": "[Chinese] Huo Zun - Bead Curtain (Juan Zhu Lian)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/229/229.mid",
+    "bytes": 5981
+  },
+  {
+    "name": "[Chinese] Jason Zhang - Reverse Battle (Ni Zhan)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/814/814.mid",
+    "bytes": 18710
+  },
+  {
+    "name": "[Chinese] Jay Chou - Blue and White Porcelain (Qing Hua Ci)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/(SG)%E9%9D%92%E8%8A%B1%E7%93%B7.mid",
+    "bytes": 12343
+  },
+  {
+    "name": "[Chinese] Jay Chou - Chrysanthemum Terrace (Ju Hua Tai)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/757/757.mid",
+    "bytes": 11304
+  },
+  {
+    "name": "[Chinese] Jay Chou - East Wind Breaks (Dong Feng Po)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/074/074.mid",
+    "bytes": 19391
+  },
+  {
+    "name": "[Chinese] Jay Chou - Hair Like Snow (Fa Ru Xue)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/236/236.mid",
+    "bytes": 20096
+  },
+  {
+    "name": "[Chinese] Jay Chou - Nocturne (Ye Qu)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/292/292.mid",
+    "bytes": 14042
+  },
+  {
+    "name": "[Chinese] Jay Chou - Red Dust Inn (Hong Chen Ke Zhan)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/710/710.mid",
+    "bytes": 13742
+  },
+  {
+    "name": "[Chinese] Jay Chou - Rice Field (Dao Xiang)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/%E3%80%90%E7%BB%8F%E5%85%B8%E6%94%B9%E7%BC%96%E3%80%91%E7%A8%BB%E9%A6%99%20(G%20Major)%20-%20%E5%91%A8%E6%9D%B0%E4%BC%A6.mid",
+    "bytes": 29983
+  },
+  {
+    "name": "[Chinese] Jay Chou - Secret (Bu Neng Shuo De Mi Mi)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/063/063.mid",
+    "bytes": 17289
+  },
+  {
+    "name": "[Chinese] Jay Chou - Sunny Day (Qing Tian)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/516/516.mid",
+    "bytes": 16536
+  },
+  {
+    "name": "[Chinese] Jay Chou - Tornado (Long Juan Feng)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/891/891.mid",
+    "bytes": 13965
+  },
+  {
+    "name": "[Chinese] JJ Lin - Cao Cao",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/520/520.mid",
+    "bytes": 16136
+  },
+  {
+    "name": "[Chinese] Li Yuanjie - Parting Sorrow (Li Ren Chou)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/676/676.mid",
+    "bytes": 10245
+  },
+  {
+    "name": "[Chinese] Li Yugang - The New Drunken Concubine (Xin Gui Fei Zui Jiu)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/487/487.mid",
+    "bytes": 13848
+  },
+  {
+    "name": "[Chinese] Qing Yin - Snow Between the Brows (Mei Jian Xue)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/663/663.mid",
+    "bytes": 12994
+  },
+  {
+    "name": "[Chinese] Red Sun in the Sky",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Red%20Sun%20in%20the%20Sky%20midi.mid",
+    "bytes": 14577
+  },
+  {
+    "name": "[Chinese] Sarah Chen - Laughing at the Red Dust (Xiao Hong Chen)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/690/690.mid",
+    "bytes": 15591
+  },
+  {
+    "name": "[Chinese] Shuang Sheng - Memories of Chang'an (Chang An Yi)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/837/837.mid",
+    "bytes": 14291
+  },
+  {
+    "name": "[Chinese] Teresa Teng - The Moon Represents My Heart",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/526/526.mid",
+    "bytes": 10149
+  },
+  {
+    "name": "[Chinese] Teresa Teng - Tian Mi Mi",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/640/640.mid",
+    "bytes": 13144
+  },
+  {
+    "name": "[Chinese] Wu Jing - Love of a Daughter (Nv Er Qing)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/294/294.mid",
+    "bytes": 7837
+  },
+  {
+    "name": "[Chinese] Wuyin Jw - Bright Moon at the Horizon (Ming Yue Tian Ya)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/501/501.mid",
+    "bytes": 17174
+  },
+  {
+    "name": "[Chinese] Xu Mengyuan - China-X",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/China-X.mid",
+    "bytes": 26867
+  },
+  {
+    "name": "[Chinese] Xu Song - Between Mountains and Waters (Shan Shui Zhi Jian)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/341/341.mid",
+    "bytes": 11645
+  },
+  {
+    "name": "[Chinese] Xu Song - Half City Smoke and Sand (Ban Cheng Yan Sha)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/223/223.mid",
+    "bytes": 15578
+  },
+  {
+    "name": "[Chinese] Xu Song - Luzhou Moon (Lu Zhou Yue)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/350/350.mid",
+    "bytes": 10512
+  },
+  {
+    "name": "[Chinese] Xu Song - Qingming Rain (Qing Ming Yu Shang)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/582/582.mid",
+    "bytes": 9581
+  },
+  {
+    "name": "[Chinese] Ye Xuanqing - Nine Zhang Ji (Jiu Zhang Ji)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/087/087.mid",
+    "bytes": 8996
+  },
+  {
+    "name": "[Chinese] Yin Lin - Ageless Dream (Bu Lao Meng)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/062/062.mid",
+    "bytes": 14339
+  },
+  {
+    "name": "[Chinese] Yin Lin & Aki - Puppetry (Qian Si Xi)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/627/627.mid",
+    "bytes": 15267
+  },
+  {
+    "name": "[Chinese] Zhang Yunjing - Favoritism (Pian Ai)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/155/155.mid",
+    "bytes": 8571
+  },
+  {
+    "name": "[Chinese] Zhao Fangjing - Mang Zhong (Grain in Ear)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/callmeyyzx/midi/main/%E8%8A%92%E7%A7%8D.mid",
+    "bytes": 28931
+  },
+  {
+    "name": "[Chinese] Zhou Shen - Big Fish (Da Yu)",
+    "category": "Chinese",
+    "url": "https://raw.githubusercontent.com/music-x-lab/POP909-Dataset/master/POP909/279/279.mid",
+    "bytes": 11401
+  },
+  {
     "name": "[Anime] Attack on Titan - Jiyuu no Tsubasa",
     "category": "Anime",
     "url": "https://raw.githubusercontent.com/thewildwestmidis/midis/main/Attack%20on%20Titan%20-%20Jiyuu%20no%20Tsubasa.mid",
